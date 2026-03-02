@@ -1,103 +1,75 @@
 {
-    "id": "data-scientist-example",
-    "title": "Data Scientist",
+    "resumeId": "data-scientist-example",
     "schemaVersion": "2.0",
-    "templateId": "modern",
+    "templateId": "resumify-modern",
+    "metadata": {
+        "createdAt": "2024-01-01T00:00:00.000Z",
+        "updatedAt": "2024-01-01T00:00:00.000Z"
+    },
     "design": {
-        "fontFamily": "var(--font-inter)",
-        "headingSize": 18,
-        "bodySize": 10,
-        "primaryColor": "#6366F1",
-        "layout": "single-column",
-        "spacing": 16
+        "accentColor": "#0F4C81",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": 10.5
     },
     "sections": [
         {
             "id": "contact",
             "type": "contact",
-            "name": "Dr. David Kim",
-            "email": "david.kim.data@email.com",
-            "phone": "(206) 555-0348",
-            "location": "Seattle, WA",
-            "linkedin": "linkedin.com/in/davidkim-ds",
-            "github": "github.com/dkim-ml"
+            "order": 0,
+            "name": "Dr. James Park",
+            "email": "james.park@email.com",
+            "phone": "(617) 555-0163",
+            "location": "Boston, MA",
+            "linkedin": "linkedin.com/in/jamesparkds"
         },
         {
             "id": "summary",
             "type": "summary",
-            "content": "Results-oriented Data Scientist with a PhD in Statistics and 4+ years of industry experience deploying machine learning models to production. Specialized in Natural Language Processing (NLP) and predictive analytics. Proven ability to translate complex datasets into strategic business insights, driving a 15% increase in cross-sell revenue."
+            "order": 1,
+            "content": "Data Scientist with 6+ years applying machine learning to solve high-impact business problems. Built fraud detection models saving $18M annually. Deep expertise in Python, PyTorch, and distributed computing on Spark. PhD in Applied Mathematics from MIT."
         },
         {
             "id": "experience",
             "type": "experience",
-            "title": "Experience",
+            "order": 2,
             "items": [
                 {
-                    "id": "exp-1",
+                    "id": "e1",
                     "role": "Senior Data Scientist",
-                    "company": "RetailMax Solutions",
-                    "location": "Seattle, WA",
-                    "startDate": "Oct 2021",
+                    "company": "PayPal",
+                    "location": "Boston, MA",
+                    "startDate": "2020-06",
                     "endDate": "Present",
                     "bullets": [
-                        "Developed and deployed a personalized recommendation engine using PyTorch, increasing average order value by 12% across 5M+ active users.",
-                        "Built an automated churn prediction model utilizing XGBoost, allowing the retention team to proactively save $1.2M in annual revenue.",
-                        "Collaborated with data engineering to optimize SQL query performance on Snowflake, reducing dashboard load times by 60%."
+                        "Built real-time fraud detection model reducing fraud losses by $18M annually.",
+                        "Designed A/B testing framework processing 50M+ daily transactions with 99.95% uptime.",
+                        "Led ML platform migration to Databricks cutting model training time by 70%.",
+                        "Mentored 4 junior data scientists and established MLOps best practices."
                     ]
                 },
                 {
-                    "id": "exp-2",
+                    "id": "e2",
                     "role": "Data Scientist",
-                    "company": "HealthAnalytics",
-                    "location": "San Diego, CA",
-                    "startDate": "Jul 2019",
-                    "endDate": "Sep 2021",
+                    "company": "Amazon",
+                    "location": "Seattle, WA",
+                    "startDate": "2018-01",
+                    "endDate": "2020-05",
                     "bullets": [
-                        "Implemented an NLP pipeline using BERT to analyze unstructured clinical notes, improving diagnostic code accuracy by 18%.",
-                        "Designed and executed 20+ A/B tests to optimize patient portal engagement, establishing statistically significant results presented to the executive board.",
-                        "Created automated weekly KPI reports using Python and Tableau."
-                    ]
-                }
-            ]
-        },
-        {
-            "id": "skills",
-            "type": "skills",
-            "title": "Technical Skills",
-            "categories": [
-                {
-                    "id": "cat-1",
-                    "label": "Machine Learning",
-                    "skills": [
-                        "NLP",
-                        "Deep Learning",
-                        "Predictive Modeling",
-                        "XGBoost",
-                        "PyTorch",
-                        "Scikit-Learn"
+                        "Developed demand forecasting models for 2M+ SKUs reducing inventory costs by 12%.",
+                        "Built NLP pipeline for customer review sentiment across 14 product categories.",
+                        "Published internal research on anomaly detection adopted by 3 business units."
                     ]
                 },
                 {
-                    "id": "cat-2",
-                    "label": "Programming & Data",
-                    "skills": [
-                        "Python",
-                        "SQL",
-                        "R",
-                        "Snowflake",
-                        "Pandas",
-                        "Spark"
-                    ]
-                },
-                {
-                    "id": "cat-3",
-                    "label": "Tools & Deployment",
-                    "skills": [
-                        "Docker",
-                        "AWS SageMaker",
-                        "Git",
-                        "Tableau",
-                        "Airflow"
+                    "id": "e3",
+                    "role": "ML Research Intern",
+                    "company": "Google Brain",
+                    "location": "Mountain View, CA",
+                    "startDate": "2017-05",
+                    "endDate": "2017-08",
+                    "bullets": [
+                        "Implemented attention mechanism improvements for sequence-to-sequence models.",
+                        "Co-authored research paper accepted at NeurIPS 2017 workshop."
                     ]
                 }
             ]
@@ -105,26 +77,81 @@
         {
             "id": "education",
             "type": "education",
-            "title": "Education",
+            "order": 3,
             "items": [
                 {
-                    "id": "edu-1",
-                    "degree": "Ph.D. in Statistics",
-                    "school": "Stanford University",
-                    "date": "2019",
-                    "honors": "Thesis: 'Advanced Applications of Deep Learning in Time Series Analysis'"
+                    "id": "edu1",
+                    "school": "MIT",
+                    "degree": "PhD, Applied Mathematics",
+                    "date": "2018-05",
+                    "honors": "NSF Graduate Fellowship"
                 },
                 {
-                    "id": "edu-2",
-                    "degree": "B.S. in Applied Mathematics",
+                    "id": "edu2",
                     "school": "UC Berkeley",
-                    "date": "2014"
+                    "degree": "B.S. Statistics & Computer Science",
+                    "date": "2013-05",
+                    "gpa": "3.95",
+                    "honors": "Valedictorian"
+                }
+            ]
+        },
+        {
+            "id": "skills",
+            "type": "skills",
+            "order": 4,
+            "categories": [
+                {
+                    "id": "s1",
+                    "label": "ML & AI",
+                    "skills": [
+                        "PyTorch",
+                        "TensorFlow",
+                        "XGBoost",
+                        "Scikit-learn",
+                        "Hugging Face"
+                    ]
+                },
+                {
+                    "id": "s2",
+                    "label": "Data & Cloud",
+                    "skills": [
+                        "Python",
+                        "SQL",
+                        "Spark",
+                        "Databricks",
+                        "AWS SageMaker"
+                    ]
+                },
+                {
+                    "id": "s3",
+                    "label": "Statistics",
+                    "skills": [
+                        "Bayesian Inference",
+                        "A/B Testing",
+                        "Time Series",
+                        "NLP",
+                        "MLOps"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "projects",
+            "type": "projects",
+            "order": 5,
+            "items": [
+                {
+                    "id": "p1",
+                    "name": "AnomalyNet — Open Source Anomaly Detection",
+                    "description": "PyTorch library for time-series anomaly detection. 1,800+ GitHub stars.",
+                    "techStack": [
+                        "Python",
+                        "PyTorch",
+                        "NumPy"
+                    ]
                 }
             ]
         }
-    ],
-    "metadata": {
-        "createdAt": 1708801234570,
-        "updatedAt": 1708801234570
-    }
+    ]
 }

@@ -46,22 +46,18 @@ function EditorContent() {
   const templateParam = searchParams.get("template");
   const loadParam = searchParams.get("load");
 
-  // Handle template selection from URL
+  // Handle template selection from URL — fires exactly once, then strips the param
+  const templateAppliedRef = React.useRef(false);
   useEffect(() => {
-    if (templateParam && !loading && resume && resume.templateId !== templateParam) {
+    if (templateParam && !loading && resume && !templateAppliedRef.current) {
+      templateAppliedRef.current = true;
       updateTemplate(templateParam as any);
-    }
-  }, [templateParam, loading, resume, updateTemplate]);
-
-  // Strip template from URL after processing
-  useEffect(() => {
-    if (templateParam) {
+      // Remove template param from URL so it stops overriding user clicks
       const url = new URL(window.location.href);
       url.searchParams.delete("template");
       window.history.replaceState({}, "", url.toString());
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [templateParam, loading, resume]);
 
   // Handle loading a generated resume example from the generator page.
   // The generator stores the JSON in sessionStorage and passes the key via ?load=

@@ -6,12 +6,12 @@ import { useRouter } from "next/navigation";
 import { LiveMiniPreview } from "./LiveMiniPreview";
 import { TemplateMeta } from "@/data/templates";
 
-// Import example JSONs statically for fast client-side injection
-import softwareEngineerExample from "@/data/examples/software-engineer.json";
-import productManagerExample from "@/data/examples/product-manager.json";
-import marketingSpecialistExample from "@/data/examples/marketing-specialist.json";
-import dataScientistExample from "@/data/examples/data-scientist.json";
-import projectManagerExample from "@/data/examples/project-manager.json";
+// Import example TS constants for fast client-side injection
+import { softwareEngineerExample } from "@/data/examples/software-engineer-example";
+import { productManagerExample } from "@/data/examples/product-manager-example";
+import { marketingSpecialistExample } from "@/data/examples/marketing-specialist-example";
+import { dataScientistExample } from "@/data/examples/data-scientist-example";
+import { projectManagerExample } from "@/data/examples/project-manager-example";
 
 const EXAMPLES: Record<string, any> = {
     "software-engineer-example": softwareEngineerExample,
@@ -48,16 +48,28 @@ export const TemplateCard = ({ template }: TemplateCardProps) => {
 
     return (
         <div className="group flex flex-col transition-all duration-300">
-            {/* Visual Preview Area - The "Card" part */}
-            <Link
-                href={`/editor?template=${template.id}`}
-                onClick={handleUseTemplate}
-                className="aspect-[1/1.41] bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] overflow-hidden transition-all duration-500 group-hover:shadow-[0_12px_40px_rgba(0,0,0,0.1)] group-hover:-translate-y-2 border border-slate-100 mb-6 relative block"
+            {/* Visual Preview Area — div instead of Link to avoid nested <a> hydration error */}
+            <div
+                role="button"
+                tabIndex={0}
+                onClick={(e) => {
+                    if (isExample && resumeData) {
+                        const sessionKey = `example_${template.id}`;
+                        sessionStorage.setItem(sessionKey, JSON.stringify(resumeData));
+                        router.push(`/editor?load=${sessionKey}`);
+                    } else {
+                        router.push(`/editor?template=${template.id}`);
+                    }
+                }}
+                onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") e.currentTarget.click();
+                }}
+                className="aspect-[1/1.41] bg-white rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] overflow-hidden transition-all duration-500 group-hover:shadow-[0_12px_40px_rgba(0,0,0,0.1)] group-hover:-translate-y-2 border border-slate-100 mb-6 relative cursor-pointer"
             >
                 <div className="w-full h-full transform transition-transform duration-700 group-hover:scale-[1.03]">
                     <LiveMiniPreview templateId={previewTemplateId} resumeData={resumeData} />
                 </div>
-            </Link>
+            </div>
 
             {/* Content Area - Detailed titles and descriptions */}
             <div className="px-1 text-left">

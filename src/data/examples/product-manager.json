@@ -1,91 +1,75 @@
 {
-    "id": "product-manager-example",
-    "title": "Product Manager",
+    "resumeId": "product-manager-example",
     "schemaVersion": "2.0",
-    "templateId": "executive-classic",
+    "templateId": "modern",
+    "metadata": {
+        "createdAt": "2024-01-01T00:00:00.000Z",
+        "updatedAt": "2024-01-01T00:00:00.000Z"
+    },
     "design": {
-        "fontFamily": "Georgia, serif",
-        "headingSize": 18,
-        "bodySize": 10,
-        "primaryColor": "#3730A3",
-        "layout": "single-column",
-        "spacing": 16
+        "accentColor": "#0F766E",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": 10.5
     },
     "sections": [
         {
             "id": "contact",
             "type": "contact",
+            "order": 0,
             "name": "Marcus Johnson",
-            "email": "marcus.j@email.com",
-            "phone": "(617) 555-0921",
-            "location": "Boston, MA",
-            "linkedin": "linkedin.com/in/marcusjohnson-pm"
+            "email": "marcus.johnson@email.com",
+            "phone": "(212) 555-0147",
+            "location": "New York, NY",
+            "linkedin": "linkedin.com/in/marcusjohnsonpm"
         },
         {
             "id": "summary",
             "type": "summary",
-            "content": "Data-driven Senior Product Manager with 8+ years of experience leading cross-functional teams to build and scale B2B SaaS products. Proven ability to translate complex market needs into actionable roadmaps, resulting in 3x revenue growth and 95% customer retention. Expert in Agile methodologies, Go-To-Market strategies, and stakeholder alignment."
+            "order": 1,
+            "content": "Product Manager with 8+ years driving 0-to-1 product launches scaling platforms to 10M+ users. Increased revenue by $12M through data-driven roadmap decisions. Expert at aligning engineers, designers, and stakeholders around a unified product vision."
         },
         {
             "id": "experience",
             "type": "experience",
-            "title": "Professional Experience",
+            "order": 2,
             "items": [
                 {
-                    "id": "exp-1",
+                    "id": "e1",
                     "role": "Senior Product Manager",
-                    "company": "CloudScale Analytics",
-                    "location": "Boston, MA",
-                    "startDate": "Aug 2020",
+                    "company": "Airbnb",
+                    "location": "New York, NY",
+                    "startDate": "2020-04",
                     "endDate": "Present",
                     "bullets": [
-                        "Owned the end-to-end product lifecycle for the enterprise analytics suite, driving $5.2M in new ARR within 12 months of launch.",
-                        "Led a cross-functional squad of 12 engineers and 3 designers, shifting the team to two-week sprints and increasing delivery velocity by 25%.",
-                        "Conducted 50+ user interviews to identify a critical gap in data visualization, leading to a new feature that increased user engagement by 40%."
+                        "Led instant booking feature launch driving $8M incremental revenue in Q1 2023.",
+                        "Managed team of 14 engineers, 3 designers, and 2 data scientists.",
+                        "Achieved 94% of OKR targets across 6 consecutive quarters.",
+                        "Reduced host onboarding drop-off by 38% through A/B-tested UX improvements."
                     ]
                 },
                 {
-                    "id": "exp-2",
+                    "id": "e2",
                     "role": "Product Manager",
-                    "company": "FinTech Innovators",
+                    "company": "Spotify",
                     "location": "New York, NY",
-                    "startDate": "Jan 2017",
-                    "endDate": "Jul 2020",
+                    "startDate": "2017-08",
+                    "endDate": "2020-03",
                     "bullets": [
-                        "Launched a mobile payment gateway that processed $10M+ in transactions in its first quarter, capturing 15% market share.",
-                        "Collaborated with marketing to develop the Go-To-Market strategy, achieving a 20% conversion rate on the launch landing page.",
-                        "Prioritized the product backlog using RICE framework, ensuring a 98% alignment with quarterly OKRs."
-                    ]
-                }
-            ]
-        },
-        {
-            "id": "skills",
-            "type": "skills",
-            "title": "Core Competencies",
-            "categories": [
-                {
-                    "id": "cat-1",
-                    "label": "Product Management",
-                    "skills": [
-                        "Roadmapping",
-                        "Agile & Scrum",
-                        "User Interviews",
-                        "A/B Testing",
-                        "GTM Strategy",
-                        "OKRs"
+                        "Owned podcast discovery product serving 40M+ monthly active users.",
+                        "Shipped recommendation engine increasing podcast consumption by 27%.",
+                        "Coordinated 6 international engineering teams across 3 continents."
                     ]
                 },
                 {
-                    "id": "cat-2",
-                    "label": "Data & Tools",
-                    "skills": [
-                        "SQL",
-                        "Tableau",
-                        "Mixpanel",
-                        "Jira",
-                        "Figma",
-                        "Confluence"
+                    "id": "e3",
+                    "role": "Associate Product Manager",
+                    "company": "Google",
+                    "location": "Mountain View, CA",
+                    "startDate": "2015-07",
+                    "endDate": "2017-07",
+                    "bullets": [
+                        "Supported Google Maps local search ranking improvements for 1B+ users.",
+                        "Ran 40+ A/B tests synthesized into quarterly strategy presentations."
                     ]
                 }
             ]
@@ -93,25 +77,56 @@
         {
             "id": "education",
             "type": "education",
-            "title": "Education",
+            "order": 3,
             "items": [
                 {
-                    "id": "edu-1",
-                    "degree": "Master of Business Administration (MBA)",
-                    "school": "Harvard Business School",
-                    "date": "2016"
+                    "id": "edu1",
+                    "school": "Columbia Business School",
+                    "degree": "MBA, Product & Strategy",
+                    "date": "2015-05",
+                    "honors": "Dean's List"
+                }
+            ]
+        },
+        {
+            "id": "skills",
+            "type": "skills",
+            "order": 4,
+            "categories": [
+                {
+                    "id": "s1",
+                    "label": "Product",
+                    "skills": [
+                        "Roadmap Planning",
+                        "OKRs",
+                        "A/B Testing",
+                        "User Research",
+                        "PRDs"
+                    ]
                 },
                 {
-                    "id": "edu-2",
-                    "degree": "B.S. in Economics",
-                    "school": "University of Chicago",
-                    "date": "2012"
+                    "id": "s2",
+                    "label": "Analytics",
+                    "skills": [
+                        "SQL",
+                        "Mixpanel",
+                        "Amplitude",
+                        "Looker",
+                        "Tableau"
+                    ]
+                },
+                {
+                    "id": "s3",
+                    "label": "Tools",
+                    "skills": [
+                        "Jira",
+                        "Figma",
+                        "Notion",
+                        "Linear",
+                        "Confluence"
+                    ]
                 }
             ]
         }
-    ],
-    "metadata": {
-        "createdAt": 1708801234568,
-        "updatedAt": 1708801234568
-    }
+    ]
 }

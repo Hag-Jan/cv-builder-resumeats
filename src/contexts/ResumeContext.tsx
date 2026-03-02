@@ -74,6 +74,43 @@ export const ResumeProvider = ({ children }: { children: React.ReactNode }) => {
         setResumeState(next);
     }, []);
 
+    // Cleanup function for corrupted resume data
+    const cleanResumeData = useCallback((resume: any): ResumeV2 => {
+        return {
+            ...resume,
+            sections: resume.sections?.map((section: any) => {
+                if (section.type === "experience") {
+                    return {
+                        ...section,
+                        items: (section.items || []).filter((item: any) =>
+                            (item.role && item.role.trim() !== "") ||
+                            (item.company && item.company.trim() !== "")
+                        )
+                    };
+                }
+                if (section.type === "skills") {
+                    return {
+                        ...section,
+                        categories: (section.categories || []).filter((cat: any) =>
+                            cat.label && cat.label.trim() !== "" &&
+                            cat.skills && cat.skills.length > 0 &&
+                            cat.skills[0] !== cat.label
+                        )
+                    };
+                }
+                if (section.type === "education") {
+                    return {
+                        ...section,
+                        items: (section.items || []).filter((item: any) =>
+                            item.school && item.school.trim() !== ""
+                        )
+                    };
+                }
+                return section;
+            }) || []
+        };
+    }, []);
+
     // Load Resume
     useEffect(() => {
         if (!user) {
@@ -93,9 +130,54 @@ export const ResumeProvider = ({ children }: { children: React.ReactNode }) => {
                     if (isV1Resume(data)) {
                         console.log("Migrating resume from v1 to v2...");
                         const migrated = migrateV1toV2(data);
-                        setResume(migrated);
+                        setResume(cleanResumeData(migrated));
                     } else {
-                        setResume(data as ResumeV2);
+                        const resumeData = data as ResumeV2;
+                        // Granular cleanup for corrupted data (e.g. Jan Walker's)
+                        if (resumeData && resumeData.sections) {
+                            resumeData.sections = resumeData.sections.map((section: any) => {
+                                if (section.type === "experience") {
+                                    return {
+                                        ...section,
+                                        items: (section.items || []).filter((item: any) =>
+                                            item.role?.trim() && item.company?.trim()
+                                        )
+                                    };
+                                }
+                                if (section.type === "education") {
+                                    return {
+                                        ...section,
+                                        items: (section.items || []).filter((item: any) => {
+                                            const school = item.school || "";
+                                            const degree = item.degree || "";
+                                            // Remove obviously fake/test entries
+                                            return school.length > 2 &&
+                                                !school.toLowerCase().includes("harverd") &&
+                                                degree.length > 1 &&
+                                                degree.toLowerCase() !== "it";
+                                        })
+                                    };
+                                }
+                                if (section.type === "skills") {
+                                    return {
+                                        ...section,
+                                        categories: (section.categories || []).filter((cat: any) =>
+                                            cat.label?.trim() && Array.isArray(cat.skills) &&
+                                            cat.skills.length > 0 &&
+                                            !cat.skills[0].includes("Full-Stack Java")
+                                        )
+                                    };
+                                }
+                                if (section.type === "summary") {
+                                    const badPhrases = ["inter ak", "performance test", "TEST_FOCUS", "autosave", "inter ak"];
+                                    const isBad = badPhrases.some(p => section.content?.includes(p));
+                                    return { ...section, content: isBad ? "" : section.content };
+                                }
+                                return section;
+                            }) || [];
+                        }
+
+                        setResume(resumeData);
                     }
                 } else {
                     const newResume: ResumeV2 = {
@@ -260,12 +342,13 @@ export const ResumeProvider = ({ children }: { children: React.ReactNode }) => {
     const loadResume = useCallback((incoming: ResumeV2) => {
         const now = Date.now();
         lastUpdateRef.current = now;
+        const cleaned = cleanResumeData(incoming);
         const stamped: ResumeV2 = {
-            ...incoming,
-            metadata: { ...incoming.metadata, updatedAt: new Date(now).toISOString() }
+            ...cleaned,
+            metadata: { ...cleaned.metadata, updatedAt: new Date(now).toISOString() }
         };
         setResume(stamped);
-    }, [setResume]);
+    }, [setResume, cleanResumeData]);
 
     const updateDesign = useCallback((settings: Partial<ResumeDesignSettings>) => {
         const now = Date.now();

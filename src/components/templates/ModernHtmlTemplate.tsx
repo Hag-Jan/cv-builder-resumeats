@@ -23,7 +23,7 @@ interface ModernHtmlTemplateProps {
 }
 
 const DEFAULT_ACCENT = "#2563EB"; // blue-600
-const DEFAULT_FONT = "Inter, system-ui, sans-serif";
+const DEFAULT_FONT = "var(--font-inter), system-ui, sans-serif";
 
 export function renderModernHtmlBlocks(resume: Resume): React.ReactNode[] {
     const ACCENT = resume.design?.accentColor || DEFAULT_ACCENT;

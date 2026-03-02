@@ -99,45 +99,53 @@ export const PaginatedPreview: React.FC<PaginatedPreviewProps> = ({
 
         // Wait one frame for the phantom container to populate, then measure.
         // Phantom is outside the zoom wrapper → measurements are always 1:1.
-        setTimeout(() => {
-            if (!phantomRef.current) return;
+        // Wait for fonts and one frame for the phantom container to populate.
+        // document.fonts.ready ensures we don't measure while fonts are still loading.
+        const startMeasure = async () => {
+            if (typeof document !== 'undefined' && (document as any).fonts) {
+                await (document as any).fonts.ready;
+            }
 
-            const blockEls = Array.from(phantomRef.current.children) as HTMLElement[];
-            const measured = blockEls.map((el, index) => {
-                const rect = el.getBoundingClientRect();
-                const style = window.getComputedStyle(el);
-                const marginTop = parseFloat(style.marginTop) || 0;
-                const marginBottom = parseFloat(style.marginBottom) || 0;
+            setTimeout(() => {
+                if (!phantomRef.current) return;
 
-                return {
-                    id: el.getAttribute("data-block-id") || `block-${index}`,
-                    type: (el.getAttribute("data-block-type") as BlockType) || "entry",
-                    blockIndex: index,
-                    height: rect.height + marginTop + marginBottom,
-                    sectionId: el.getAttribute("data-section-id") || undefined,
-                    sectionTitle: el.getAttribute("data-section-title") || undefined,
-                    // `element` is required by the pagination engine signature only
-                    element: rawBlocks[index],
-                };
-            });
+                const blockEls = Array.from(phantomRef.current.children) as HTMLElement[];
+                const measured = blockEls.map((el, index) => {
+                    const rect = el.getBoundingClientRect();
+                    const style = window.getComputedStyle(el);
+                    const marginTop = parseFloat(style.marginTop) || 0;
+                    const marginBottom = parseFloat(style.marginBottom) || 0;
 
-            const pages = refinedPaginate(measured);
+                    return {
+                        id: el.getAttribute("data-block-id") || `block-${index}`,
+                        type: (el.getAttribute("data-block-type") as BlockType) || "entry",
+                        blockIndex: index,
+                        height: rect.height + marginTop + marginBottom,
+                        sectionId: el.getAttribute("data-section-id") || undefined,
+                        sectionTitle: el.getAttribute("data-section-title") || undefined,
+                        element: rawBlocks[index],
+                    };
+                });
 
-            // Store only structure — strip the element, rebuild from liveBlocks on render
-            setPageLayout(
-                pages.map((page) =>
-                    page.map((b) => ({
-                        id: b.id,
-                        type: b.type,
-                        blockIndex: (b as any).blockIndex ?? 0,
-                        height: b.height,
-                        sectionId: b.sectionId,
-                        sectionTitle: b.sectionTitle,
-                    }))
-                )
-            );
-            setIsMeasuring(false);
-        }, 80);
+                const pages = refinedPaginate(measured);
+
+                setPageLayout(
+                    pages.map((page) =>
+                        page.map((b) => ({
+                            id: b.id,
+                            type: b.type,
+                            blockIndex: (b as any).blockIndex ?? 0,
+                            height: b.height,
+                            sectionId: b.sectionId,
+                            sectionTitle: b.sectionTitle,
+                        }))
+                    )
+                );
+                setIsMeasuring(false);
+            }, 150); // Increased from 80ms to 150ms for better stability
+        };
+
+        startMeasure();
     };
 
     useEffect(() => {

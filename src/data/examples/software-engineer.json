@@ -1,71 +1,101 @@
 {
-    "id": "software-engineer-example",
-    "title": "Software Engineer",
+    "resumeId": "software-engineer-example",
     "schemaVersion": "2.0",
     "templateId": "tech-clean",
+    "metadata": {
+        "createdAt": "2024-01-01T00:00:00.000Z",
+        "updatedAt": "2024-01-01T00:00:00.000Z"
+    },
     "design": {
-        "fontFamily": "system-ui, -apple-system, sans-serif",
-        "headingSize": 18,
-        "bodySize": 10,
-        "primaryColor": "#2563EB",
-        "layout": "single-column",
-        "spacing": 16
+        "accentColor": "#2563EB",
+        "fontFamily": "Inter, sans-serif",
+        "fontSize": 10.5
     },
     "sections": [
         {
             "id": "contact",
             "type": "contact",
+            "order": 0,
             "name": "Sarah Chen",
             "email": "sarah.chen@email.com",
             "phone": "(415) 555-0198",
             "location": "San Francisco, CA",
-            "linkedin": "linkedin.com/in/sarahc",
-            "github": "github.com/sarahcodes"
+            "linkedin": "linkedin.com/in/sarahchen"
         },
         {
             "id": "summary",
             "type": "summary",
-            "content": "Senior Software Engineer with 7+ years of experience architecting highly scalable web applications and microservices. Proven track record of reducing system latency by 40% and leading front-end migrations. Passionate about Developer Experience (DX), CI/CD pipelines, and writing clean, maintainable TypeScript."
+            "order": 1,
+            "content": "Senior Software Engineer with 7+ years architecting scalable web applications on AWS. Led React/Next.js migrations cutting Lighthouse scores from 65 to 98. Expert in TypeScript, microservices, and CI/CD pipelines."
         },
         {
             "id": "experience",
             "type": "experience",
-            "title": "Experience",
+            "order": 2,
             "items": [
                 {
-                    "id": "exp-1",
+                    "id": "e1",
                     "role": "Senior Software Engineer",
-                    "company": "TechFlow Inc.",
+                    "company": "Stripe",
                     "location": "San Francisco, CA",
-                    "startDate": "Mar 2021",
+                    "startDate": "2021-03",
                     "endDate": "Present",
                     "bullets": [
-                        "Architected a new React/Next.js frontend that improved Lighthouse performance scores from 65 to 98.",
-                        "Spearheaded the migration of a monolithic Node.js backend to Go microservices, reducing AWS infrastructure costs by 30%.",
-                        "Mentored 4 junior engineers and established strictly typed GraphQL schemas across all consumer-facing APIs."
+                        "Architected React/Next.js frontend improving Lighthouse performance from 65 to 98.",
+                        "Migrated Node.js backend to Go microservices, reducing AWS costs by 30%.",
+                        "Built GraphQL validation pipeline eliminating 100% of type regressions.",
+                        "Mentored 4 junior engineers on API design and TypeScript best practices."
                     ]
                 },
                 {
-                    "id": "exp-2",
+                    "id": "e2",
                     "role": "Software Engineer",
                     "company": "DataSync",
                     "location": "Seattle, WA",
-                    "startDate": "Jun 2018",
-                    "endDate": "Feb 2021",
+                    "startDate": "2018-06",
+                    "endDate": "2021-02",
                     "bullets": [
-                        "Developed high-throughput data ingestion pipelines using Apache Kafka and Python, processing 2M+ events daily.",
-                        "Built a real-time analytics dashboard using React and WebSockets, increasing daily active users by 15%."
+                        "Built Kafka/Python pipelines processing 2M+ events daily with 99.9% uptime.",
+                        "Developed React + WebSockets dashboard lifting DAU by 15%.",
+                        "Reduced PostgreSQL query latency by 55% through indexing."
                     ]
+                },
+                {
+                    "id": "e3",
+                    "role": "Junior Software Engineer",
+                    "company": "Accenture",
+                    "location": "Austin, TX",
+                    "startDate": "2016-07",
+                    "endDate": "2018-05",
+                    "bullets": [
+                        "Delivered 12 REST API endpoints for Fortune 500 insurance client.",
+                        "Wrote Jest test suite achieving 88% code coverage."
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "education",
+            "type": "education",
+            "order": 3,
+            "items": [
+                {
+                    "id": "edu1",
+                    "school": "University of Washington",
+                    "degree": "B.S. Computer Science",
+                    "date": "2016-05",
+                    "gpa": "3.9",
+                    "honors": "Summa Cum Laude"
                 }
             ]
         },
         {
             "id": "skills",
             "type": "skills",
-            "title": "Technical Skills",
+            "order": 4,
             "categories": [
                 {
-                    "id": "cat-1",
+                    "id": "s1",
                     "label": "Languages",
                     "skills": [
                         "TypeScript",
@@ -76,47 +106,45 @@
                     ]
                 },
                 {
-                    "id": "cat-2",
+                    "id": "s2",
                     "label": "Frameworks",
                     "skills": [
                         "React",
                         "Next.js",
                         "Node.js",
-                        "Express",
-                        "GraphQL"
+                        "GraphQL",
+                        "Express"
                     ]
                 },
                 {
-                    "id": "cat-3",
+                    "id": "s3",
                     "label": "Tools & Cloud",
                     "skills": [
                         "AWS",
                         "Docker",
                         "Kubernetes",
                         "Redis",
-                        "PostgreSQL",
-                        "CI/CD"
+                        "PostgreSQL"
                     ]
                 }
             ]
         },
         {
-            "id": "education",
-            "type": "education",
-            "title": "Education",
+            "id": "projects",
+            "type": "projects",
+            "order": 5,
             "items": [
                 {
-                    "id": "edu-1",
-                    "degree": "B.S. in Computer Science",
-                    "school": "University of Washington",
-                    "date": "2018",
-                    "honors": "Summa Cum Laude, GPA: 3.9/4.0"
+                    "id": "p1",
+                    "name": "OpenMetrics — OSS APM Tool",
+                    "description": "Lightweight APM tool with real-time dashboards. 2,400+ GitHub stars.",
+                    "techStack": [
+                        "TypeScript",
+                        "React",
+                        "ClickHouse"
+                    ]
                 }
             ]
         }
-    ],
-    "metadata": {
-        "createdAt": 1708801234567,
-        "updatedAt": 1708801234567
-    }
+    ]
 }
