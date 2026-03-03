@@ -124,7 +124,7 @@ export function renderBrijrMinimalBlocks(resume: Resume): React.ReactNode[] {
                                 <span className="text-[10px] font-bold text-slate-400">{formatDate(item.date)}</span>
                             </div>
                             <div className="flex justify-between items-baseline">
-                                <span className="text-[12px] font-medium text-slate-600">{item.degree}</span>
+                                <p className="text-[12px] italic text-gray-700">{item.degree}{item.location ? `, ${item.location}` : ""}</p>
                                 {item.gpa && <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tight">GPA: {item.gpa}</span>}
                             </div>
                         </div>
@@ -176,7 +176,7 @@ export function renderBrijrMinimalBlocks(resume: Resume): React.ReactNode[] {
                                         </a>
                                     )}
                                 </div>
-                                <p className="text-[12px] text-slate-600 mb-1.5 leading-relaxed">{item.description}</p>
+                                <p className="text-[12px] text-gray-500 leading-relaxed">{item.description}</p>
                                 <div className="flex flex-wrap gap-x-2 gap-y-1">
                                     {item.techStack?.map((tech, idx) => (
                                         <span key={idx} className="text-[9.5px] font-bold text-slate-400 tracking-tight">

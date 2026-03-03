@@ -136,6 +136,7 @@ export function renderTechCleanBlocks(resume: Resume): React.ReactNode[] {
                                 <div>
                                     <span className="text-[14px] font-bold text-slate-900 mr-2">{item.role}</span>
                                     <span className="text-[13px] font-medium text-slate-700">at {item.company}</span>
+                                    {item.location && <span className="text-[11px] text-slate-400 ml-2">· {item.location}</span>}
                                 </div>
                                 <time className="text-[11px] font-semibold text-slate-500 shrink-0">
                                     {formatDate(item.startDate)} — {formatDate(item.endDate || "Present")}
@@ -294,7 +295,7 @@ export function renderTechCleanBlocks(resume: Resume): React.ReactNode[] {
                                 </time>
                             </div>
                             <div className="flex justify-between items-baseline">
-                                <p className="text-[12px] text-slate-700">{item.degree}</p>
+                                <p className="text-[12px] text-slate-700">{item.degree}{item.location ? `, ${item.location}` : ""}</p>
                                 {item.gpa && (
                                     <p className="text-[11px] font-medium text-slate-500">GPA: {item.gpa}</p>
                                 )}

@@ -232,7 +232,7 @@ export function renderNovaSingleBlocks(resume: Resume): React.ReactNode[] {
                                     {formatDate(item.date)}
                                 </time>
                             </div>
-                            <p className="text-[11px] text-gray-500 font-medium">{item.degree}</p>
+                            <p className="text-[11px] text-gray-500 font-medium">{item.degree}{item.location ? `, ${item.location}` : ""}</p>
                             {(item.gpa || item.honors) && (
                                 <p className="text-[10px] text-gray-400 italic mt-0.5">
                                     {[item.gpa && `GPA: ${item.gpa}`, item.honors].filter(Boolean).join(" · ")}

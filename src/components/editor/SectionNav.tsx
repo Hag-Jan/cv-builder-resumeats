@@ -9,6 +9,13 @@ import {
     Wrench,
     FolderKanban,
     FileText,
+    Languages as LanguagesIcon,
+    Award,
+    Heart,
+    Trophy,
+    BookOpen,
+    Users,
+    UserCheck,
 } from "lucide-react";
 import type { SectionTypeV2 } from "@/types/resume-schema-v2";
 
@@ -24,13 +31,21 @@ interface SectionNavProps {
     onSelect: (id: string) => void;
 }
 
-const SECTION_ICONS: Record<SectionTypeV2, React.ComponentType<{ size?: number }>> = {
+const SECTION_ICONS: Record<SectionTypeV2, any> = {
     contact: User,
     summary: AlignLeft,
     experience: Briefcase,
     education: GraduationCap,
     skills: Wrench,
     projects: FolderKanban,
+    languages: LanguagesIcon,
+    certificates: Award,
+    interests: Heart,
+    awards: Trophy,
+    courses: BookOpen,
+    organisations: Users,
+    publications: FileText,
+    references: UserCheck,
     custom: FileText,
 };
 
@@ -41,6 +56,14 @@ const SECTION_LABELS: Record<SectionTypeV2, string> = {
     education: "Education",
     skills: "Skills",
     projects: "Projects",
+    languages: "Languages",
+    certificates: "Certificates",
+    interests: "Interests",
+    awards: "Awards",
+    courses: "Courses",
+    organisations: "Organisations",
+    publications: "Publications",
+    references: "References",
     custom: "Custom",
 };
 

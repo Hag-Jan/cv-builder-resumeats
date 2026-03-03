@@ -7,6 +7,14 @@ import type {
     SkillsSectionV2 as SkillsSection,
     ProjectsSectionV2 as ProjectsSection,
     CustomSectionV2 as CustomSection,
+    LanguagesSectionV2 as LanguagesSection,
+    CertificatesSectionV2 as CertificatesSection,
+    InterestsSectionV2 as InterestsSection,
+    AwardsSectionV2 as AwardsSection,
+    CoursesSectionV2 as CoursesSection,
+    OrganisationsSectionV2 as OrganisationsSection,
+    PublicationsSectionV2 as PublicationsSection,
+    ReferencesSectionV2 as ReferencesSection,
     SummarySection
 } from '@/types/resume-schema-v2';
 import { formatDate, ensureUrlScheme } from '@/lib/utils/date-formatter';
@@ -205,7 +213,7 @@ export function renderATSBaseBlocks(resume: Resume): React.ReactNode[] {
                                 <time className="text-[11px] font-black text-gray-400 uppercase tracking-widest">{formatDate(item.date)}</time>
                             </div>
                             <div className="flex justify-between items-baseline">
-                                <p className="text-[14px] font-bold text-gray-500 italic">{item.degree}</p>
+                                <p className="text-[13px] text-gray-500 font-bold">{item.degree}{item.location ? `, ${item.location}` : ""}</p>
                                 {(item.gpa || item.honors) && (
                                     <p className="text-[11px] font-black text-gray-300 uppercase tracking-widest">
                                         {[item.gpa && `GPA: ${item.gpa}`, item.honors].filter(Boolean).join(' • ')}
@@ -306,8 +314,6 @@ export function renderATSBaseBlocks(resume: Resume): React.ReactNode[] {
         // Custom
         if (section.type === 'custom') {
             const customSection = section as CustomSection;
-            const isListSection = ["languages", "hobbies", "interests", "awards", "certifications"].includes(customSection.title.toLowerCase());
-
             blocks.push(
                 <EntryBlock key={`${section.id}-header`} type="header" id={`${section.id}-header`}>
                     <div className="px-14">
@@ -315,31 +321,219 @@ export function renderATSBaseBlocks(resume: Resume): React.ReactNode[] {
                     </div>
                 </EntryBlock>
             );
+            blocks.push(
+                <EntryBlock key={`${section.id}-content`} type="custom" id={`${section.id}-content`} sectionId={section.id} sectionTitle={customSection.title}>
+                    <div className="px-14 flex flex-wrap gap-x-10 gap-y-4 mb-10">
+                        {customSection.content.filter(Boolean).map((item, idx) => (
+                            <div key={idx} className="text-[14px] text-gray-700 leading-relaxed font-medium border-l-2 pl-6 py-1" style={{ borderColor: `${ACCENT}20` }}>{item}</div>
+                        ))}
+                    </div>
+                </EntryBlock>
+            );
+        }
 
-            if (isListSection) {
+        // Languages
+        if (section.type === 'languages' && (section as LanguagesSection).items.length > 0) {
+            const langSection = section as LanguagesSection;
+            blocks.push(
+                <EntryBlock key={`${section.id}-header`} type="header" id={`${section.id}-header`}>
+                    <div className="px-14">
+                        <MinimalistSectionTitle label="Languages" accent={headingColor} size={headingSize} isUpper={headingCase === "upper"} />
+                    </div>
+                </EntryBlock>
+            );
+            blocks.push(
+                <EntryBlock key={`${section.id}-content`} type="languages" id={section.id} sectionId={section.id} sectionTitle="Languages">
+                    <div className="px-14 flex flex-wrap gap-x-10 gap-y-4 mb-10">
+                        {langSection.items.map((item) => (
+                            <div key={item.id} className="text-[12px] text-gray-700 font-black uppercase tracking-widest flex items-center gap-3">
+                                <span style={{ color: ACCENT }}>■</span>
+                                {item.language} {item.proficiency && <span className="text-gray-400">({item.proficiency})</span>}
+                            </div>
+                        ))}
+                    </div>
+                </EntryBlock>
+            );
+        }
+
+        // Certificates
+        if (section.type === 'certificates' && (section as CertificatesSection).items.length > 0) {
+            const certSection = section as CertificatesSection;
+            blocks.push(
+                <EntryBlock key={`${section.id}-header`} type="header" id={`${section.id}-header`}>
+                    <div className="px-14">
+                        <MinimalistSectionTitle label="Certificates" accent={headingColor} size={headingSize} isUpper={headingCase === "upper"} />
+                    </div>
+                </EntryBlock>
+            );
+            certSection.items.forEach((item) => {
                 blocks.push(
-                    <EntryBlock key={`${section.id}-content`} type="custom" id={`${section.id}-content`} sectionId={section.id} sectionTitle={customSection.title}>
-                        <div className="px-14 flex flex-wrap gap-x-10 gap-y-4 mb-10">
-                            {customSection.content.filter(Boolean).map((item, idx) => (
-                                <div key={idx} className="text-[12px] text-gray-700 font-black uppercase tracking-widest flex items-center gap-3">
-                                    <span style={{ color: ACCENT }}>■</span>
-                                    {item}
-                                </div>
-                            ))}
+                    <EntryBlock key={item.id} type="entry" id={item.id} sectionId={section.id} sectionTitle="Certificates">
+                        <div className="px-14 mb-4">
+                            <div className="flex justify-between items-baseline">
+                                <h3 className="text-[15px] font-black text-gray-900 tracking-tight">{item.name}</h3>
+                                <time className="text-[11px] font-black text-gray-400 uppercase tracking-widest">{formatDate(item.date)}</time>
+                            </div>
+                            <p className="text-[13px] font-bold" style={{ color: ACCENT }}>{item.issuer}</p>
                         </div>
                     </EntryBlock>
                 );
-            } else {
-                customSection.content.forEach((item, idx) => {
-                    blocks.push(
-                        <EntryBlock key={`${section.id}-item-${idx}`} type="custom" id={`${section.id}-item-${idx}`} sectionId={section.id} sectionTitle={customSection.title}>
-                            <div className="px-14 mb-4 last:mb-10">
-                                <p className="text-[14px] text-gray-700 leading-relaxed font-medium border-l-2 pl-6 py-1" style={{ borderColor: `${ACCENT}20` }}>{item}</p>
+            });
+        }
+
+        // Interests
+        if (section.type === 'interests' && (section as InterestsSection).items.length > 0) {
+            const intSection = section as InterestsSection;
+            blocks.push(
+                <EntryBlock key={`${section.id}-header`} type="header" id={`${section.id}-header`}>
+                    <div className="px-14">
+                        <MinimalistSectionTitle label="Interests" accent={headingColor} size={headingSize} isUpper={headingCase === "upper"} />
+                    </div>
+                </EntryBlock>
+            );
+            blocks.push(
+                <EntryBlock key={`${section.id}-content`} type="interests" id={section.id} sectionId={section.id} sectionTitle="Interests">
+                    <div className="px-14 flex flex-wrap gap-x-8 gap-y-3 mb-10">
+                        {intSection.items.map((item, idx) => (
+                            <div key={idx} className="text-[12px] text-gray-600 font-bold uppercase tracking-widest bg-gray-50 px-3 py-1 rounded">
+                                {item}
                             </div>
-                        </EntryBlock>
-                    );
-                });
-            }
+                        ))}
+                    </div>
+                </EntryBlock>
+            );
+        }
+
+        // Awards
+        if (section.type === 'awards' && (section as AwardsSection).items.length > 0) {
+            const awardSection = section as AwardsSection;
+            blocks.push(
+                <EntryBlock key={`${section.id}-header`} type="header" id={`${section.id}-header`}>
+                    <div className="px-14">
+                        <MinimalistSectionTitle label="Awards" accent={headingColor} size={headingSize} isUpper={headingCase === "upper"} />
+                    </div>
+                </EntryBlock>
+            );
+            awardSection.items.forEach((item) => {
+                blocks.push(
+                    <EntryBlock key={item.id} type="entry" id={item.id} sectionId={section.id} sectionTitle="Awards">
+                        <div className="px-14 mb-4">
+                            <div className="flex justify-between items-baseline">
+                                <h3 className="text-[15px] font-black text-gray-900 tracking-tight">{item.title}</h3>
+                                <time className="text-[11px] font-black text-gray-400 uppercase tracking-widest">{formatDate(item.date)}</time>
+                            </div>
+                            <p className="text-[13px] font-bold" style={{ color: ACCENT }}>{item.issuer}</p>
+                        </div>
+                    </EntryBlock>
+                );
+            });
+        }
+
+        // Courses
+        if (section.type === 'courses' && (section as CoursesSection).items.length > 0) {
+            const courseSection = section as CoursesSection;
+            blocks.push(
+                <EntryBlock key={`${section.id}-header`} type="header" id={`${section.id}-header`}>
+                    <div className="px-14">
+                        <MinimalistSectionTitle label="Courses" accent={headingColor} size={headingSize} isUpper={headingCase === "upper"} />
+                    </div>
+                </EntryBlock>
+            );
+            courseSection.items.forEach((item) => {
+                blocks.push(
+                    <EntryBlock key={item.id} type="entry" id={item.id} sectionId={section.id} sectionTitle="Courses">
+                        <div className="px-14 mb-4">
+                            <div className="flex justify-between items-baseline">
+                                <h3 className="text-[14px] font-black text-gray-900 tracking-tight">{item.name}</h3>
+                                <time className="text-[11px] font-black text-gray-400 uppercase tracking-widest">{formatDate(item.date)}</time>
+                            </div>
+                            <p className="text-[12px] font-bold text-gray-500">{item.institution}</p>
+                        </div>
+                    </EntryBlock>
+                );
+            });
+        }
+
+        // Organisations
+        if (section.type === 'organisations' && (section as OrganisationsSection).items.length > 0) {
+            const orgSection = section as OrganisationsSection;
+            blocks.push(
+                <EntryBlock key={`${section.id}-header`} type="header" id={`${section.id}-header`}>
+                    <div className="px-14">
+                        <MinimalistSectionTitle label="Organisations" accent={headingColor} size={headingSize} isUpper={headingCase === "upper"} />
+                    </div>
+                </EntryBlock>
+            );
+            orgSection.items.forEach((item) => {
+                blocks.push(
+                    <EntryBlock key={item.id} type="entry" id={item.id} sectionId={section.id} sectionTitle="Organisations">
+                        <div className="px-14 mb-6">
+                            <div className="flex justify-between items-baseline">
+                                <h3 className="text-[16px] font-black text-gray-900 tracking-tight">{item.name}</h3>
+                                <time className="text-[11px] font-black text-gray-400 uppercase tracking-widest">
+                                    {formatDate(item.startDate)} — {formatDate(item.endDate || 'Present')}
+                                </time>
+                            </div>
+                            <p className="text-[14px] font-bold" style={{ color: ACCENT }}>{item.role}</p>
+                            {item.description && <p className="text-[13px] text-gray-600 mt-2">{item.description}</p>}
+                        </div>
+                    </EntryBlock>
+                );
+            });
+        }
+
+        // Publications
+        if (section.type === 'publications' && (section as PublicationsSection).items.length > 0) {
+            const pubSection = section as PublicationsSection;
+            blocks.push(
+                <EntryBlock key={`${section.id}-header`} type="header" id={`${section.id}-header`}>
+                    <div className="px-14">
+                        <MinimalistSectionTitle label="Publications" accent={headingColor} size={headingSize} isUpper={headingCase === "upper"} />
+                    </div>
+                </EntryBlock>
+            );
+            pubSection.items.forEach((item) => {
+                blocks.push(
+                    <EntryBlock key={item.id} type="entry" id={item.id} sectionId={section.id} sectionTitle="Publications">
+                        <div className="px-14 mb-6">
+                            <div className="flex justify-between items-baseline">
+                                <h3 className="text-[16px] font-black text-gray-900 tracking-tight">{item.title}</h3>
+                                <time className="text-[11px] font-black text-gray-400 uppercase tracking-widest">{formatDate(item.date)}</time>
+                            </div>
+                            <p className="text-[14px] font-bold" style={{ color: ACCENT }}>{item.publisher}</p>
+                            {item.description && <p className="text-[13px] text-gray-600 mt-2">{item.description}</p>}
+                        </div>
+                    </EntryBlock>
+                );
+            });
+        }
+
+        // References
+        if (section.type === 'references' && (section as ReferencesSection).items.length > 0) {
+            const refSection = section as ReferencesSection;
+            blocks.push(
+                <EntryBlock key={`${section.id}-header`} type="header" id={`${section.id}-header`}>
+                    <div className="px-14">
+                        <MinimalistSectionTitle label="References" accent={headingColor} size={headingSize} isUpper={headingCase === "upper"} />
+                    </div>
+                </EntryBlock>
+            );
+            blocks.push(
+                <EntryBlock key={`${section.id}-content`} type="references" id={section.id} sectionId={section.id} sectionTitle="References">
+                    <div className="px-14 grid grid-cols-2 gap-8 mb-10">
+                        {refSection.items.map((item) => (
+                            <div key={item.id} className="space-y-1">
+                                <h4 className="text-[14px] font-black text-gray-900">{item.name}</h4>
+                                <p className="text-[12px] text-gray-500">{item.position}, {item.company}</p>
+                                <div className="text-[11px] text-gray-400 font-medium">
+                                    {item.email && <div>{item.email}</div>}
+                                    {item.phone && <div>{item.phone}</div>}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </EntryBlock>
+            );
         }
     });
 

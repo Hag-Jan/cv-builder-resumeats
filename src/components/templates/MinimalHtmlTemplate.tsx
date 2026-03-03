@@ -142,7 +142,7 @@ export function renderMinimalHtmlBlocks(resume: Resume): React.ReactNode[] {
                                 <h3 className="text-[13px] font-bold text-gray-900">{item.school}</h3>
                                 <time className="text-[10px] font-bold text-gray-500">{item.date}</time>
                             </div>
-                            <p className="text-[12px] text-gray-500">{item.degree}</p>
+                            <p className="text-[12px] text-gray-500">{item.degree}{item.location ? `, ${item.location}` : ""}</p>
                             {(item.gpa || item.honors) && (
                                 <p className="text-[11px] text-gray-500 mt-1 italic">
                                     {[item.gpa && `GPA: ${item.gpa}`, item.honors].filter(Boolean).join(' | ')}

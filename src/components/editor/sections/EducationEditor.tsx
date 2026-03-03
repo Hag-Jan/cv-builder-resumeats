@@ -17,8 +17,7 @@ export function EducationEditor({ section }: { section: EducationSectionV2 }) {
             school: "",
             degree: "",
             date: "",
-            gpa: "",
-            honors: "",
+            location: "",
         };
         updateSection(section.id, (prev) => {
             const casted = prev as EducationSectionV2;
@@ -105,7 +104,7 @@ export function EducationEditor({ section }: { section: EducationSectionV2 }) {
                                     />
                                 </div>
 
-                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div className="md:col-span-1">
                                         <MonthYearPicker
                                             label="Graduation Date"
@@ -114,23 +113,13 @@ export function EducationEditor({ section }: { section: EducationSectionV2 }) {
                                         />
                                     </div>
                                     <div className="space-y-1">
-                                        <label className="text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-tight">GPA</label>
+                                        <label className="text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-tight">Location (optional)</label>
                                         <SafeLocalDebouncedInput
                                             type="text"
-                                            value={item.gpa || ""}
-                                            onChange={(val) => updateItem(item.id, { gpa: val })}
-                                            placeholder="3.8/4.0"
-                                            label="gpa"
-                                            debounceTime={1500}
-                                        />
-                                    </div>
-                                    <div className="space-y-1">
-                                        <label className="text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-tight">Honors/Awards</label>
-                                        <SafeLocalDebouncedInput
-                                            value={item.honors || ""}
-                                            onChange={(val) => updateItem(item.id, { honors: val })}
-                                            placeholder="Dean's List, Cum Laude"
-                                            label="honors"
+                                            value={item.location || ""}
+                                            onChange={(val) => updateItem(item.id, { location: val })}
+                                            placeholder="San Francisco, CA"
+                                            label="location"
                                             debounceTime={1500}
                                         />
                                     </div>

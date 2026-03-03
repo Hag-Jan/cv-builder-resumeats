@@ -51,6 +51,7 @@ export function DesignSettingsPanel() {
     // UI-only state
     const [activeTab, setActiveTab] = useState<string>("Basics");
     const [colorTab, setColorTab] = useState<"basic" | "advanced" | "border">("basic");
+    const [showLanguageToast, setShowLanguageToast] = useState(false);
 
     if (!resume) return null;
 
@@ -115,11 +116,20 @@ export function DesignSettingsPanel() {
                                 <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Language</label>
                                 <select
                                     value={design.language || "English (US)"}
-                                    onChange={(e) => updateDesign({ language: e.target.value })}
+                                    onChange={(e) => {
+                                        updateDesign({ language: e.target.value });
+                                        setShowLanguageToast(true);
+                                        setTimeout(() => setShowLanguageToast(false), 3000);
+                                    }}
                                     className="w-full appearance-none bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-green-500 text-slate-900 dark:text-slate-100"
                                 >
                                     {["English (UK)", "English (US)", "French", "Spanish"].map(o => <option key={o}>{o}</option>)}
                                 </select>
+                                {showLanguageToast && (
+                                    <div className="absolute mt-1 bg-green-600 text-white text-[10px] px-2 py-1 rounded shadow-lg animate-in fade-in slide-in-from-top-1 z-50">
+                                        Language preference saved
+                                    </div>
+                                )}
                             </div>
                             <div className="space-y-1.5">
                                 <label className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Date Format</label>

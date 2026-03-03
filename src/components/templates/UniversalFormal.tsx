@@ -123,7 +123,7 @@ export function renderUniversalFormalBlocks(resume: Resume): React.ReactNode[] {
                                 <span className="text-[11px] uppercase">{formatDate(item.date)}</span>
                             </div>
                             <div className="flex justify-between text-[12px] text-slate-700">
-                                <span className="italic">{item.degree}</span>
+                                <span className="italic">{item.degree}{item.location ? `, ${item.location}` : ""}</span>
                                 {item.gpa && <span className="font-bold">GPA: {item.gpa}</span>}
                             </div>
                         </div>

@@ -10,8 +10,13 @@ interface ContentAccordionProps {
     defaultExpanded?: boolean;
 }
 
-export function ContentAccordion({ id, title, icon, children, defaultExpanded = false }: ContentAccordionProps) {
-    const [isExpanded, setIsExpanded] = useState(defaultExpanded);
+export function ContentAccordion({ id, title, icon, children, defaultExpanded = false, isExpanded: externalExpanded, onToggle }: ContentAccordionProps & { isExpanded?: boolean; onToggle?: () => void }) {
+    const [localExpanded, setLocalExpanded] = useState(defaultExpanded);
+    const isExpanded = externalExpanded !== undefined ? externalExpanded : localExpanded;
+    const setIsExpanded = (val: boolean) => {
+        if (onToggle) onToggle();
+        else setLocalExpanded(val);
+    };
 
     return (
         <div className={`bg-white dark:bg-slate-900 rounded-lg border transition shadow-sm

@@ -9,7 +9,7 @@ import type {
     CustomSectionV2 as CustomSection,
     SummarySection,
 } from "@/types/resume-schema-v2";
-import { formatDate } from "@/lib/utils/date-formatter";
+import { formatDate, formatResumeDate } from "@/lib/utils/date-formatter";
 import { EntryBlock } from "../preview/EntryBlock";
 
 const DEFAULT_ACCENT = "#2563EB";
@@ -21,7 +21,7 @@ interface ModernTemplateProps {
 
 function SectionHeading({ label, accent, color }: { label: string; accent: string; color: string }) {
     return (
-        <div className="mb-4">
+        <div className="mb-2">
             <h2
                 className="text-sm font-bold uppercase tracking-wider pl-3 border-l-4"
                 style={{ color, borderLeftColor: accent }}
@@ -38,6 +38,7 @@ export function renderModernBlocks(resume: Resume): React.ReactNode[] {
     const nameColor = DESIGN.applyColorToName ? ACCENT : "#111827";
     const headingColor = DESIGN.applyColorToHeadings ? ACCENT : "#111827";
     const FONT = DESIGN.fontFamily || DEFAULT_FONT;
+    const DATE_FORMAT = DESIGN.dateFormat || "MMM YYYY";
 
     const contact = resume.sections.find((s) => s.type === "contact") as ContactSection | undefined;
     const summary = resume.sections.find((s) => s.type === "summary") as SummarySection | undefined;
@@ -101,16 +102,19 @@ export function renderModernBlocks(resume: Resume): React.ReactNode[] {
             );
 
             (section as ExperienceSection).items.forEach((item) => {
+                const sDate = formatResumeDate(item.startDate, DATE_FORMAT);
+                const eDate = item.endDate === "Present" ? "Present" : formatResumeDate(item.endDate || "Present", DATE_FORMAT);
+
                 blocks.push(
                     <EntryBlock key={item.id} type="entry" id={item.id} sectionId={section.id} sectionTitle="Experience">
                         <div style={{ fontFamily: FONT, marginBottom: "var(--entry-space)" }} className="mb-5 last:mb-6">
                             <div className="flex justify-between items-baseline mb-0.5">
                                 <h3 className="text-[13px] font-bold text-gray-900">{item.role}</h3>
                                 <time className="text-[11px] font-bold text-gray-600 shrink-0">
-                                    {formatDate(item.startDate)} — {formatDate(item.endDate || "Present")}
+                                    {sDate} — {eDate}
                                 </time>
                             </div>
-                            <p className="text-[12px] font-semibold text-gray-700 italic mb-2">{item.company}</p>
+                            <p className="text-[12px] font-semibold text-gray-700 italic mb-2">{item.company}{item.location ? ` · ${item.location}` : ""}</p>
                             {item.bullets && item.bullets.length > 0 && (
                                 <ul className="list-disc pl-5 space-y-1">
                                     {item.bullets.map((b, i) => (
@@ -149,10 +153,10 @@ export function renderModernBlocks(resume: Resume): React.ReactNode[] {
                             <div className="flex justify-between items-baseline mb-0.5">
                                 <h3 className="text-[13px] font-bold text-gray-900">{item.school}</h3>
                                 <time className="text-[11px] font-bold text-gray-600 shrink-0">
-                                    {formatDate(item.date)}
+                                    {formatResumeDate(item.date, DATE_FORMAT)}
                                 </time>
                             </div>
-                            <p className="text-[11.5px] text-gray-800">{item.degree}</p>
+                            <p className="text-[11.5px] text-gray-800">{item.degree}{item.location ? `, ${item.location}` : ""}</p>
                         </div>
                     </EntryBlock>
                 );

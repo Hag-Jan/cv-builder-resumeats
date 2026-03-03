@@ -9,7 +9,7 @@ import type {
     CustomSectionV2 as CustomSection,
     SummarySection,
 } from "@/types/resume-schema-v2";
-import { formatDate } from "@/lib/utils/date-formatter";
+import { formatDate, formatResumeDate } from "@/lib/utils/date-formatter";
 import { EntryBlock } from "../preview/EntryBlock";
 
 const DEFAULT_ACCENT = "#000000";
@@ -21,7 +21,7 @@ interface MinimalTemplateProps {
 
 function SectionHeading({ label }: { label: string }) {
     return (
-        <div className="mb-6 mt-8">
+        <div className="mb-2 mt-8">
             <h2
                 className="text-[10px] font-bold uppercase tracking-[0.2em] text-black"
                 style={{ fontVariant: "small-caps" }}
@@ -35,6 +35,7 @@ function SectionHeading({ label }: { label: string }) {
 export function renderMinimalBlocks(resume: Resume): React.ReactNode[] {
     const DESIGN = resume.design || {};
     const FONT = DESIGN.fontFamily || DEFAULT_FONT;
+    const DATE_FORMAT = DESIGN.dateFormat || "MMM YYYY";
 
     const contact = resume.sections.find((s) => s.type === "contact") as ContactSection | undefined;
     const summary = resume.sections.find((s) => s.type === "summary") as SummarySection | undefined;
@@ -111,16 +112,19 @@ export function renderMinimalBlocks(resume: Resume): React.ReactNode[] {
             );
 
             (section as ExperienceSection).items.forEach((item) => {
+                const sDate = formatResumeDate(item.startDate, DATE_FORMAT);
+                const eDate = item.endDate === "Present" ? "Present" : formatResumeDate(item.endDate || "Present", DATE_FORMAT);
+
                 blocks.push(
                     <EntryBlock key={item.id} type="entry" id={item.id} sectionId={section.id} sectionTitle="Experience">
                         <div style={{ fontFamily: FONT, marginBottom: "var(--entry-space)" }} className="mb-6 last:mb-10">
                             <div className="flex justify-between items-baseline mb-0.5">
                                 <h3 className="text-[12px] font-bold text-black uppercase tracking-wide">{item.role}</h3>
                                 <time className="text-[10px] text-gray-500 uppercase tracking-widest shrink-0">
-                                    {formatDate(item.startDate)} — {formatDate(item.endDate || "Present")}
+                                    {sDate} — {eDate}
                                 </time>
                             </div>
-                            <p className="text-[11px] text-gray-500 mb-2">{item.company}</p>
+                            <p className="text-[11px] text-gray-500 mb-2">{item.company}{item.location ? ` · ${item.location}` : ""}</p>
                             {item.bullets && item.bullets.length > 0 && (
                                 <ul className="space-y-1.5 mt-2">
                                     {item.bullets.map((b, i) => (
@@ -160,10 +164,10 @@ export function renderMinimalBlocks(resume: Resume): React.ReactNode[] {
                             <div className="flex justify-between items-baseline mb-0.5">
                                 <h3 className="text-[12px] font-bold text-black uppercase tracking-wide">{item.school}</h3>
                                 <time className="text-[10px] text-gray-500 uppercase tracking-widest shrink-0">
-                                    {formatDate(item.date)}
+                                    {formatResumeDate(item.date, DATE_FORMAT)}
                                 </time>
                             </div>
-                            <p className="text-[11px] text-gray-600">{item.degree}</p>
+                            <p className="text-[11px] text-gray-600">{item.degree}{item.location ? `, ${item.location}` : ""}</p>
                         </div>
                     </EntryBlock>
                 );

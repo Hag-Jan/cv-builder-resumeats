@@ -160,18 +160,24 @@ export function ExperienceEditor({ section }: { section: ExperienceSectionV2 }) 
                                         debounceTime={1500}
                                     />
                                 </div>
-                                <div className="grid grid-cols-2 gap-4">
-                                    <MonthYearPicker
-                                        label="Start Date"
-                                        value={item.startDate}
-                                        onChange={(val) => updateItem(item.id, { startDate: val })}
-                                    />
-                                    <MonthYearPicker
-                                        label="End Date"
-                                        value={item.endDate || ""}
-                                        showPresent
-                                        onChange={(val) => updateItem(item.id, { endDate: val })}
-                                    />
+                                <div className="md:col-span-2 space-y-1">
+                                    <div className="flex flex-wrap items-end gap-6">
+                                        <div className="flex-1 min-w-[200px]">
+                                            <MonthYearPicker
+                                                label="Start Date"
+                                                value={item.startDate}
+                                                onChange={(val) => updateItem(item.id, { startDate: val })}
+                                            />
+                                        </div>
+                                        <div className="flex-1 min-w-[200px]">
+                                            <MonthYearPicker
+                                                label="End Date"
+                                                value={item.endDate || ""}
+                                                showPresent
+                                                onChange={(val) => updateItem(item.id, { endDate: val })}
+                                            />
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 

@@ -195,7 +195,7 @@ export function renderModernHtmlBlocks(resume: Resume): React.ReactNode[] {
                                 <h3 className="text-[14px] font-black text-gray-900 uppercase tracking-tight">{item.school}</h3>
                                 <p className="text-[11px] font-black uppercase tracking-widest" style={{ color: ACCENT }}>{item.date}</p>
                             </div>
-                            <p className="text-[13px] text-gray-500 font-bold">{item.degree}</p>
+                            <p className="text-[12px] text-gray-500">{item.degree}{item.location ? `, ${item.location}` : ""}</p>
                             {(item.gpa || item.honors) && (
                                 <p className="text-[11px] text-gray-400 italic mt-1 font-medium">
                                     {[item.gpa && `GPA: ${item.gpa}`, item.honors].filter(Boolean).join(" | ")}

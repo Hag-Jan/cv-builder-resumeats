@@ -41,6 +41,9 @@ export function getPersonaForTemplate(templateId: string) {
         "prism-sidebar": uxDesigner,
         "sidebar-pro": uxDesigner,
         "sidebar_pro": uxDesigner,
+        "business-modern": softwareEngineer,
+        "business-classic": projectManager,
+        "business-minimal": productManager,
     };
     return map[templateId] || softwareEngineer;
 }
@@ -60,6 +63,9 @@ export const LiveMiniPreview = ({ templateId, resumeData }: LiveMiniPreviewProps
 
     const { HtmlComponent } = template;
 
+    const pageFormat = resumeData?.design?.pageFormat || "A4";
+    const pageWidth = pageFormat === "Letter" ? "816.5px" : "794px"; // 8.5in vs 210mm at 96dpi
+
     return (
         <div className="live-mini-root w-full h-full relative overflow-hidden bg-white">
             <div
@@ -67,7 +73,7 @@ export const LiveMiniPreview = ({ templateId, resumeData }: LiveMiniPreviewProps
                     position: "absolute",
                     top: 0,
                     left: 0,
-                    width: "794px",
+                    width: pageWidth,
                     height: "1123px",
                     transformOrigin: "top left",
                     transform: "scale(0.466)",

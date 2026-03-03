@@ -56,6 +56,14 @@ export type ResumeSectionV2 =
     | EducationSectionV2
     | SkillsSectionV2
     | ProjectsSectionV2
+    | LanguagesSectionV2
+    | CertificatesSectionV2
+    | InterestsSectionV2
+    | AwardsSectionV2
+    | CoursesSectionV2
+    | OrganisationsSectionV2
+    | PublicationsSectionV2
+    | ReferencesSectionV2
     | CustomSectionV2;
 
 export type SectionTypeV2 =
@@ -65,6 +73,14 @@ export type SectionTypeV2 =
     | "education"
     | "skills"
     | "projects"
+    | "languages"
+    | "certificates"
+    | "interests"
+    | "awards"
+    | "courses"
+    | "organisations"
+    | "publications"
+    | "references"
     | "custom";
 
 interface BaseSectionV2 {
@@ -164,4 +180,44 @@ export interface CustomSectionV2 extends BaseSectionV2 {
     type: "custom";
     title: string;
     content: string[];
+}
+
+export interface LanguagesSectionV2 extends BaseSectionV2 {
+    type: "languages";
+    items: { id: string; language: string; proficiency: string; }[];
+}
+
+export interface CertificatesSectionV2 extends BaseSectionV2 {
+    type: "certificates";
+    items: { id: string; name: string; issuer: string; date?: string; url?: string; }[];
+}
+
+export interface InterestsSectionV2 extends BaseSectionV2 {
+    type: "interests";
+    items: string[];
+}
+
+export interface AwardsSectionV2 extends BaseSectionV2 {
+    type: "awards";
+    items: { id: string; title: string; issuer: string; date?: string; description?: string; }[];
+}
+
+export interface CoursesSectionV2 extends BaseSectionV2 {
+    type: "courses";
+    items: { id: string; name: string; institution: string; date?: string; }[];
+}
+
+export interface OrganisationsSectionV2 extends BaseSectionV2 {
+    type: "organisations";
+    items: { id: string; name: string; role: string; startDate?: string; endDate?: string; description?: string; }[];
+}
+
+export interface PublicationsSectionV2 extends BaseSectionV2 {
+    type: "publications";
+    items: { id: string; title: string; publisher: string; date?: string; url?: string; description?: string; }[];
+}
+
+export interface ReferencesSectionV2 extends BaseSectionV2 {
+    type: "references";
+    items: { id: string; name: string; company: string; position: string; email?: string; phone?: string; }[];
 }

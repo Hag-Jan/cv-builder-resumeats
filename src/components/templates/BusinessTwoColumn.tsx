@@ -91,7 +91,7 @@ function renderSection(section: any, accent: string, size: any, caseMode: any) {
                                 <h3 className="text-sm font-black text-gray-800">{item.school}</h3>
                                 <time className="text-[11px] font-bold text-gray-400">{formatDate(item.date)}</time>
                             </div>
-                            <p className="text-[12px] font-bold text-gray-500">{item.degree}</p>
+                            <p className="text-[12px] font-bold text-gray-500">{item.degree}{item.location ? `, ${item.location}` : ""}</p>
                             {item.gpa && <p className="text-[10px] font-black text-gray-400 mt-1 uppercase tracking-wider">GPA: {item.gpa}</p>}
                         </div>
                     ))}

@@ -260,7 +260,7 @@ export function renderMinimalProBlocks(resume: Resume): React.ReactNode[] {
                                 </time>
                             </div>
                             <div className="flex justify-between items-baseline">
-                                <p className="text-[11.5px] text-slate-700">{item.degree}</p>
+                                <p className="text-[11.5px] text-slate-700">{item.degree}{item.location ? `, ${item.location}` : ""}</p>
                                 {item.gpa && (
                                     <p className="text-[10.5px] font-medium text-slate-500">GPA: {item.gpa}</p>
                                 )}

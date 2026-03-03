@@ -99,7 +99,7 @@ export function renderResumaveCleanBlocks(resume: Resume): React.ReactNode[] {
                                         {formatDate(item.startDate)} — {formatDate(item.endDate || "Present")}
                                     </span>
                                 </div>
-                                <div className="text-[12.5px] font-bold text-slate-700 mb-2">{item.company}</div>
+                                <div className="text-[12.5px] font-bold text-slate-700 mb-2">{item.company}{item.location ? ` · ${item.location}` : ""}</div>
                                 <ul className="space-y-1 list-none">
                                     {item.bullets.map((bullet, idx) => (
                                         <li key={idx} className="text-[12.5px] text-slate-600 leading-relaxed flex gap-2">
@@ -125,7 +125,7 @@ export function renderResumaveCleanBlocks(resume: Resume): React.ReactNode[] {
                             <div className="flex justify-between items-start">
                                 <div>
                                     <h3 className="text-[14px] font-bold text-slate-900">{item.school}</h3>
-                                    <p className="text-[12.5px] text-slate-600 py-0.5">{item.degree}</p>
+                                    <p className="text-[12.5px] text-slate-600 py-0.5">{item.degree}{item.location ? `, ${item.location}` : ""}</p>
                                 </div>
                                 <div className="text-right">
                                     <span className="text-[10.5px] font-bold text-slate-400">{formatDate(item.date)}</span>

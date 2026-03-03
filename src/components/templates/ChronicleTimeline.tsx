@@ -253,7 +253,7 @@ export function renderChronicleTimelineBlocks(resume: Resume): React.ReactNode[]
                             {/* Content */}
                             <div className="flex-grow border-l-2 pl-4" style={{ borderColor: `${ACCENT}25` }}>
                                 <h3 className="text-[13px] font-bold text-gray-900 mb-0.5">{item.school}</h3>
-                                <p className="text-[11px] text-gray-500 font-medium">{item.degree}</p>
+                                <p className="text-[11px] text-gray-500 font-medium">{item.degree}{item.location ? `, ${item.location}` : ""}</p>
                                 {(item.gpa || item.honors) && (
                                     <p className="text-[10px] text-gray-400 italic mt-0.5">
                                         {[item.gpa && `GPA: ${item.gpa}`, item.honors].filter(Boolean).join(" · ")}

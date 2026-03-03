@@ -91,7 +91,7 @@ export function renderAdiianSimpleBlocks(resume: Resume): React.ReactNode[] {
                                         {formatDate(item.startDate)} — {formatDate(item.endDate || "Present")}
                                     </span>
                                 </div>
-                                <div className="text-[12px] font-black text-slate-500 mb-3 uppercase tracking-widest">{item.company}</div>
+                                <div className="text-[12px] font-black text-slate-500 mb-3 uppercase tracking-widest">{item.company}{item.location ? ` · ${item.location}` : ""}</div>
                                 <ul className="space-y-1.5 list-none border-l border-slate-100 ml-0.5 pl-5">
                                     {item.bullets.map((bullet, idx) => (
                                         <li key={idx} className="text-[12.5px] text-slate-600 leading-relaxed relative">
@@ -117,9 +117,9 @@ export function renderAdiianSimpleBlocks(resume: Resume): React.ReactNode[] {
                             <div className="border-l border-slate-100 ml-0.5 pl-5">
                                 <div className="flex justify-between items-baseline mb-0.5">
                                     <h3 className="text-[14px] font-black text-slate-900 uppercase tracking-tight">{item.school}</h3>
-                                    <span className="text-[10px] font-black text-slate-400">{formatDate(item.date)}</span>
+                                    <span className="text-[12px] font-medium text-slate-600">{item.degree}{item.location ? `, ${item.location}` : ""}</span>
                                 </div>
-                                <div className="text-[12px] font-bold text-slate-500 uppercase tracking-wider">{item.degree}</div>
+                                <div className="text-[10px] font-black text-slate-400">{formatDate(item.date)}</div>
                                 {item.gpa && <div className="text-[10px] font-black text-slate-400 mt-1 uppercase tracking-tighter">GPA: {item.gpa}</div>}
                             </div>
                         </div>

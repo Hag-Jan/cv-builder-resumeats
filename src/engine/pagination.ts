@@ -1,6 +1,23 @@
 import React from "react";
 
-export type BlockType = "header" | "entry" | "contact" | "summary" | "skills" | "projects" | "custom";
+export type BlockType =
+    | 'contact'
+    | 'summary'
+    | 'experience'
+    | 'education'
+    | 'skills'
+    | 'projects'
+    | 'languages'
+    | 'certificates'
+    | 'interests'
+    | 'awards'
+    | 'courses'
+    | 'organisations'
+    | 'publications'
+    | 'references'
+    | 'custom'
+    | 'header'
+    | 'entry';
 
 export interface PaginationBlock {
     id: string;

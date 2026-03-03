@@ -222,7 +222,7 @@ export function renderBusinessClassicBlocks(resume: Resume): React.ReactNode[] {
                                 <time className="text-[10px] font-semibold text-gray-600">{formatDate(item.date)}</time>
                             </div>
                             <div className="flex justify-between items-baseline">
-                                <p className="text-[12px] italic text-gray-700">{item.degree}</p>
+                                <p className="text-[12px] italic text-gray-700">{item.degree}{item.location ? `, ${item.location}` : ""}</p>
                                 {(item.gpa || item.honors) && (
                                     <p className="text-[10px] text-gray-500">
                                         {[item.gpa && `GPA: ${item.gpa}`, item.honors].filter(Boolean).join(" | ")}

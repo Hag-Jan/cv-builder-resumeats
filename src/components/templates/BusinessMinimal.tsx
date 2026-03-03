@@ -148,7 +148,7 @@ export function renderBusinessMinimalBlocks(resume: Resume): React.ReactNode[] {
                                     {formatDate(item.date)}
                                 </time>
                             </div>
-                            <p className="text-[12px] text-gray-500">{item.degree}</p>
+                            <p className="text-[12px] italic text-gray-700">{item.degree}{item.location ? `, ${item.location}` : ""}</p>
                             {(item.gpa || item.honors) && (
                                 <p className="text-[10px] text-gray-500 italic mt-0.5">
                                     {[item.gpa && `GPA: ${item.gpa}`, item.honors].filter(Boolean).join(" | ")}

@@ -175,7 +175,7 @@ export function renderExecutiveClassicBlocks(resume: Resume): React.ReactNode[] 
                                 </time>
                             </div>
                             <div className="flex justify-between items-baseline">
-                                <p className="text-[11.5px] text-gray-800">{item.degree}</p>
+                                <p className="text-[11.5px] text-gray-800">{item.degree}{item.location ? `, ${item.location}` : ""}</p>
                                 {item.gpa && (
                                     <p className="text-[11px] font-medium text-gray-600">GPA: {item.gpa}</p>
                                 )}

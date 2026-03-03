@@ -236,3 +236,33 @@ function getMonthShortFromName(name: string): string | null {
     };
     return months[name.toLowerCase()] || null;
 }
+
+/**
+ * Formats a date string according to a specific format template.
+ * Supported formats: DD/MM/YYYY, MM/DD/YYYY, YYYY-MM-DD, MMM YYYY.
+ */
+export function formatResumeDate(dateStr: string, format: string): string {
+    if (!dateStr || dateStr === "Present") return dateStr;
+
+    // Parse the date (could be YYYY-MM or MMM YYYY)
+    const structured = parseStructuredDate(dateStr);
+    if (structured.isUnparseable || (!structured.year && !structured.month)) {
+        return dateStr;
+    }
+
+    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    const year = structured.year || "0000";
+    const monthStr = structured.month ? (monthNames.indexOf(structured.month) + 1).toString().padStart(2, '0') : "01";
+    const monthName = structured.month || "Jan";
+    const monthNum = monthNames.indexOf(monthName);
+
+    switch (format) {
+        case "DD/MM/YYYY": return `01/${monthStr}/${year}`;
+        case "MM/DD/YYYY": return `${monthStr}/01/${year}`;
+        case "YYYY-MM-DD": return `${year}-${monthStr}-01`;
+        case "MMM YYYY": return `${monthName} ${year}`;
+        default: return `${monthName} ${year}`;
+    }
+}

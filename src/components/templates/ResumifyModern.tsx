@@ -135,7 +135,7 @@ export function renderResumifyModernBlocks(resume: Resume): React.ReactNode[] {
                                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{formatDate(item.date)}</span>
                             </div>
                             <div className="flex justify-between items-baseline">
-                                <span className="text-[12.5px] font-medium text-slate-600 italic">{item.degree}</span>
+                                <span className="text-[12.5px] font-medium text-slate-600 italic">{item.degree}{item.location ? `, ${item.location}` : ""}</span>
                                 {item.gpa && <span className="text-[10.5px] font-bold text-slate-500">GPA: {item.gpa}</span>}
                             </div>
                         </div>
