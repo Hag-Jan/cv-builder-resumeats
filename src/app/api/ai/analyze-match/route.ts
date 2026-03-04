@@ -1,9 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
 import { extractResumeText } from "@/lib/ats/ats-analyzer";
 import { ResumeV2 } from "@/types/resume-schema-v2";
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
 
 export async function POST(req: NextRequest) {
     try {
@@ -14,27 +11,36 @@ export async function POST(req: NextRequest) {
         }
 
         const resumeText = extractResumeText(resume);
-        const model = genAI.getGenerativeModel({
-            model: "gemini-2.0-flash",
-            generationConfig: { responseMimeType: "application/json" }
-        });
+        const response = await fetch(
+            'https://api.anthropic.com/v1/messages',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-key': process.env.ANTHROPIC_API_KEY!,
+                    'anthropic-version': '2023-06-01',
+                },
+                body: JSON.stringify({
+                    model: 'claude-haiku-4-5-20251001',
+                    max_tokens: 2000,
+                    messages: [
+                        {
+                            role: 'user',
+                            content: prompt
+                        }
+                    ]
+                })
+            }
+        );
 
-        const prompt = `Analyze the match between this resume and the job description.
-Return a JSON object with:
-1. "score": A match percentage (0-100).
-2. "missingKeywords": A list of important technical or soft skills mentioned in the job description but missing from the resume.
-3. "recommendations": Top 3 actionable suggestions to improve the match.
+        if (!response.ok) {
+            const err = await response.text();
+            throw new Error(`Anthropic API error: ${err}`);
+        }
 
-RESUME TEXT:
-${resumeText}
-
-JOB DESCRIPTION:
-${jobDescription}
-
-Return only valid JSON.`;
-
-        const result = await model.generateContent(prompt);
-        const responseData = JSON.parse(result.response.text());
+        const data = await response.json();
+        const content = data.content?.[0]?.text || '';
+        const responseData = JSON.parse(content.replace(/```json\n?|```/g, '').trim());
 
         return NextResponse.json(responseData);
     } catch (error) {

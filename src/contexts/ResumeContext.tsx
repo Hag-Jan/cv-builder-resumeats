@@ -5,6 +5,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { db } from "@/lib/firebase.client";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { v4 as uuidv4 } from "uuid";
+import { nanoid } from "nanoid";
 
 // Import Schema v2
 import type { ResumeV2, ResumeSectionV2, ResumeDesignSettings } from "@/types/resume-schema-v2";
@@ -14,12 +15,14 @@ interface ResumeContextType {
     resume: ResumeV2 | null;
     loading: boolean;
     updateSection: (sectionId: string, updater: ResumeSectionV2 | ((prev: ResumeSectionV2) => ResumeSectionV2)) => void;
+    updateSections: (newSections: ResumeSectionV2[]) => void;
     addSection: (type: ResumeSectionV2["type"]) => void;
     removeSection: (id: string) => void;
     saveResume: () => Promise<void>;
     updateTemplate: (templateId: ResumeV2["templateId"]) => void;
     updateDesign: (settings: Partial<ResumeDesignSettings>) => void;
     loadResume: (incoming: ResumeV2) => void;
+    togglePublic: (isPublic: boolean) => Promise<void>;
     lastUpdate: number;
 }
 
@@ -180,10 +183,13 @@ export const ResumeProvider = ({ children }: { children: React.ReactNode }) => {
                         setResume(resumeData);
                     }
                 } else {
-                    const newResume: ResumeV2 = {
+                    const newResume: any = {
                         ...INITIAL_RESUME_V2,
                         resumeId: user.uid,
-                        sections: INITIAL_RESUME_V2.sections.map(s => ({ ...s }))
+                        sections: INITIAL_RESUME_V2.sections.map(s => ({ ...s })),
+                        shareSlug: nanoid(8),
+                        isPublic: false,
+                        viewCount: 0,
                     };
                     setResume(newResume);
                 }
@@ -224,6 +230,16 @@ export const ResumeProvider = ({ children }: { children: React.ReactNode }) => {
                 metadata: { ...prev.metadata, updatedAt: new Date(now).toISOString() }
             };
         });
+    }, [setResume]);
+
+    const updateSections = useCallback((newSections: ResumeSectionV2[]) => {
+        const now = Date.now();
+        lastUpdateRef.current = now;
+        setResume(prev => prev ? {
+            ...prev,
+            sections: newSections,
+            metadata: { ...prev.metadata, updatedAt: new Date(now).toISOString() }
+        } : prev);
     }, [setResume]);
 
     const addSection = useCallback((type: ResumeSectionV2["type"]) => {
@@ -363,6 +379,23 @@ export const ResumeProvider = ({ children }: { children: React.ReactNode }) => {
         });
     }, [setResume]);
 
+    const togglePublic = useCallback(async (isPublic: boolean) => {
+        const currentResume = resumeRef.current;
+        if (!currentResume || !user) return;
+        // Ensure shareSlug exists
+        const slug = (currentResume as any).shareSlug || nanoid(8);
+        setResume((prev: any) => prev ? { ...prev, isPublic, shareSlug: slug } : null);
+        try {
+            const docRef = doc(db, "resumes", user.uid);
+            await setDoc(docRef, { isPublic, shareSlug: slug }, { merge: true });
+            // Also update public index for lookup by slug
+            const slugRef = doc(db, "resume_slugs", slug);
+            await setDoc(slugRef, { uid: user.uid, isPublic }, { merge: true });
+        } catch (e) {
+            console.error("[togglePublic] Error:", e);
+        }
+    }, [user, setResume]);
+
     // Restore Backup on mount
     useEffect(() => {
         if (typeof window === 'undefined') return;
@@ -385,14 +418,16 @@ export const ResumeProvider = ({ children }: { children: React.ReactNode }) => {
         resume,
         loading,
         updateSection,
+        updateSections,
         addSection,
         removeSection,
         lastUpdate: lastUpdateRef.current,
         saveResume,
         updateTemplate,
         updateDesign,
-        loadResume
-    }), [resume, loading, updateSection, addSection, removeSection, saveResume, updateTemplate, updateDesign, loadResume]);
+        loadResume,
+        togglePublic,
+    }), [resume, loading, updateSection, updateSections, addSection, removeSection, saveResume, updateTemplate, updateDesign, loadResume, togglePublic]);
 
 
     return (

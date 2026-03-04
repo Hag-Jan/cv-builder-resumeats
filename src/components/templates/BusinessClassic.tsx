@@ -12,6 +12,7 @@ import type {
 import { formatDate } from "@/lib/utils/date-formatter";
 import { EntryBlock } from "../preview/EntryBlock";
 import { parseSkillLevel } from "@/lib/utils/skill-parser";
+import { SingleColumnLayout } from "@/components/layouts/SingleColumnLayout";
 
 // ─────────────────────────────────────────────────────────
 // Business Classic — ATS-safe, single column, serif, conservative
@@ -376,15 +377,27 @@ export function renderBusinessClassicBlocks(resume: Resume): React.ReactNode[] {
     return blocks;
 }
 
+/**
+ * BusinessClassic — refactored default export uses SingleColumnLayout.
+ * The renderBusinessClassicBlocks function above is preserved for PDF export.
+ */
 export default function BusinessClassic({ resume }: BusinessClassicProps) {
-    const blocks = renderBusinessClassicBlocks(resume);
+    const ACCENT = resume.design?.accentColor || DEFAULT_ACCENT;
+    const FONT = resume.design?.fontFamily || DEFAULT_FONT;
+    const headingCase = (resume.design?.headingCase || "upper") as "upper" | "normal";
+    const headingSize = (resume.design?.headingSize || "M") as "L" | "M" | "S";
 
     return (
-        <div
-            className="max-w-3xl mx-auto bg-white px-10 py-10 text-black min-h-[1000px]"
-            style={{ fontFamily: resume.design?.fontFamily || DEFAULT_FONT }}
-        >
-            {blocks}
-        </div>
+        <SingleColumnLayout
+            resume={resume}
+            theme={{
+                accentColor: ACCENT,
+                fontFamily: FONT,
+                headingCase,
+                headingSize,
+                bulletStyle: "dash",
+            }}
+            className="max-w-3xl mx-auto px-10 py-10 text-black min-h-[1000px]"
+        />
     );
 }

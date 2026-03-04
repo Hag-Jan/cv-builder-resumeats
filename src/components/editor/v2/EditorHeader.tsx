@@ -5,6 +5,9 @@ import Link from "next/link";
 import type { ResumeV2 } from "@/types/resume-schema-v2";
 import ExportPdfButton from "@/components/ExportPdfButton";
 import AutosaveIndicator from "@/components/editor/AutosaveIndicator";
+import ImportResumeModal from "@/components/editor/ImportResumeModal";
+import { ShareModal } from "@/components/editor/ShareModal";
+import { Share2, Upload } from "lucide-react";
 
 // Custom icons or generic SVG fallbacks can be used if Material Icons aren't fully set up globally, 
 // but since the original html used them, we'll stick to semantic SVGs or standard Tailwind approaches 
@@ -18,6 +21,9 @@ interface EditorHeaderProps {
 }
 
 export function EditorHeader({ resume, onPreviewClick, onOptimizeClick, atsScore = 75 }: EditorHeaderProps) {
+    const [isImportOpen, setIsImportOpen] = React.useState(false);
+    const [isShareOpen, setIsShareOpen] = React.useState(false);
+
     const contactSection = resume?.sections?.find(s => s.type === "contact") as import("@/types/resume-schema-v2").ContactSectionV2 | undefined;
     const resumeName = contactSection?.name || "Untitled Resume";
 
@@ -84,7 +90,27 @@ export function EditorHeader({ resume, onPreviewClick, onOptimizeClick, atsScore
 
                 {/* Download PDF replaces the standard primary button */}
                 {resume && (
-                    <div className="hidden sm:block">
+                    <div className="hidden sm:flex items-center gap-2">
+                        {/* Import Button */}
+                        <button
+                            onClick={() => setIsImportOpen(true)}
+                            className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-md text-sm font-medium hover:bg-gray-50 dark:hover:bg-slate-700 transition text-slate-700 dark:text-slate-200"
+                            title="Import Resume"
+                        >
+                            <Upload className="w-4 h-4" />
+                            <span className="hidden lg:inline">Import</span>
+                        </button>
+
+                        {/* Share Button */}
+                        <button
+                            onClick={() => setIsShareOpen(true)}
+                            className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-md text-sm font-medium hover:bg-gray-50 dark:hover:bg-slate-700 transition text-slate-700 dark:text-slate-200"
+                            title="Share Resume"
+                        >
+                            <Share2 className="w-4 h-4" />
+                            <span className="hidden lg:inline">Share</span>
+                        </button>
+
                         {/* We wrap ExportPdfButton to match the styling of the new mockups or just use it directly */}
                         <div className="[&>button]:bg-green-500 [&>button]:hover:bg-green-600 [&>button]:text-white [&>button]:px-5 [&>button]:py-2 [&>button]:rounded-md [&>button]:text-sm [&>button]:font-bold [&>button]:shadow-sm [&>button]:transition [&>button]:flex [&>button]:items-center [&>button]:gap-2">
                             <ExportPdfButton resume={resume} />
@@ -92,6 +118,10 @@ export function EditorHeader({ resume, onPreviewClick, onOptimizeClick, atsScore
                     </div>
                 )}
             </div>
+
+            {/* Modals */}
+            <ImportResumeModal isOpen={isImportOpen} onClose={() => setIsImportOpen(false)} />
+            <ShareModal isOpen={isShareOpen} onClose={() => setIsShareOpen(false)} />
         </nav>
     );
 }

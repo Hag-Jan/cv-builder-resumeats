@@ -1,58 +1,23 @@
-import React from 'react';
-import type { ResumeV2 } from '@/types/resume-schema-v2';
-import ClassicTemplate from './ClassicTemplate';
-import ModernTemplate from './ModernTemplate';
-import MinimalTemplate from './MinimalTemplate';
+/**
+ * Unified template exports.
+ *
+ * Previously this file maintained a separate registry of 3 templates.
+ * Now it re-exports from the canonical templateEngine so all consumers
+ * (editor, PDF export, template picker) share a single source of truth.
+ */
 
-// -----------------------------------------------------------------------------
-// Template Registry for UI & Rendering
-// -----------------------------------------------------------------------------
+export {
+    getTemplate,
+    listTemplates,
+    registerTemplate,
+    getAvailableTemplateIds,
+    AVAILABLE_TEMPLATES,
+} from "@/lib/pdf/templateEngine";
 
-export interface TemplateDefinition {
-    id: string;
-    name: string;
-    description: string;
-    component: React.ComponentType<{ resume: ResumeV2 }>;
-}
+export type { TemplateEntry } from "@/lib/pdf/templateEngine";
+export type { TemplateConfig, TemplateTheme, TemplateLayout, TemplateCategory } from "@/types/template-types";
 
-export const TEMPLATES: TemplateDefinition[] = [
-    {
-        id: 'classic',
-        name: 'Classic',
-        description: 'Single column, professional serif font, clear sections.',
-        component: ClassicTemplate
-    },
-    {
-        id: 'modern',
-        name: 'Modern',
-        description: 'Accent colors, bold left borders, and modern sans-serif.',
-        component: ModernTemplate
-    },
-    {
-        id: 'minimal',
-        name: 'Minimal',
-        description: 'Pure typography, immense whitespace, elegant structure.',
-        component: MinimalTemplate
-    }
-];
-
-export function getTemplateComponent(id: string): React.ComponentType<{ resume: ResumeV2 }> {
-    const template = TEMPLATES.find(t => t.id === id);
-    return template ? template.component : ClassicTemplate;
-}
-
-// -----------------------------------------------------------------------------
-// The TemplateRenderer Wrapper Component
-// -----------------------------------------------------------------------------
-
-interface TemplateRendererProps {
-    templateId: string;
-    data: ResumeV2;
-}
-
-export const TemplateRenderer: React.FC<TemplateRendererProps> = ({ templateId, data }) => {
-    const Component = getTemplateComponent(templateId);
-    return <Component resume={ data } />;
-};
-
-export { ClassicTemplate, ModernTemplate, MinimalTemplate };
+// Individual component exports retained for backward compatibility
+export { default as ClassicTemplate } from "./ClassicTemplate";
+export { default as ModernTemplate } from "./ModernTemplate";
+export { default as MinimalTemplate } from "./MinimalTemplate";

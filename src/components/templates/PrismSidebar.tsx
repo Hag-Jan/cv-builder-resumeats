@@ -12,6 +12,7 @@ import type {
 import { formatDate } from "@/lib/utils/date-formatter";
 import { EntryBlock } from "../preview/EntryBlock";
 import { parseSkillLevel } from "@/lib/utils/skill-parser";
+import { SidebarLeftLayout } from "@/components/layouts/SidebarLeftLayout";
 
 // ─────────────────────────────────────────────────────────
 // The Prism — two-column with dark coloured sidebar
@@ -75,10 +76,10 @@ export function renderPrismSidebarBlocks(resume: Resume): React.ReactNode[] {
     const sorted = [...resume.sections].sort((a, b) => a.order - b.order);
 
     const sidebarSections = sorted.filter((s) =>
-        ["skills", "custom"].includes(s.type)
+        ["skills", "languages", "certificates", "awards", "interests", "courses", "custom"].includes(s.type)
     );
     const mainSections = sorted.filter(
-        (s) => !["contact", "summary", "skills", "custom"].includes(s.type)
+        (s) => !["contact", "summary", "skills", "languages", "certificates", "awards", "interests", "courses", "custom"].includes(s.type)
     );
     const blocks: React.ReactNode[] = [];
 
@@ -331,13 +332,29 @@ export function renderPrismSidebarBlocks(resume: Resume): React.ReactNode[] {
     return blocks;
 }
 
+/**
+ * PrismSidebar — refactored default export uses SidebarLeftLayout.
+ * The renderPrismSidebarBlocks function above is preserved for PDF export.
+ */
 export default function PrismSidebar({ resume }: PrismSidebarProps) {
+    const ACCENT = resume.design?.accentColor || DEFAULT_ACCENT;
+    const FONT = resume.design?.fontFamily || DEFAULT_FONT;
+    const headingCase = (resume.design?.headingCase || "upper") as "upper" | "normal";
+    const headingSize = (resume.design?.headingSize || "M") as "L" | "M" | "S";
+
     return (
-        <div
-            className="max-w-3xl mx-auto bg-white text-gray-800 overflow-hidden"
-            style={{ fontFamily: resume.design?.fontFamily || DEFAULT_FONT }}
-        >
-            {renderPrismSidebarBlocks(resume)}
-        </div>
+        <SidebarLeftLayout
+            resume={resume}
+            theme={{
+                accentColor: ACCENT,
+                fontFamily: FONT,
+                headingCase,
+                headingSize,
+                sidebarBackground: ACCENT,
+                sidebarTextColor: "#ffffff",
+            }}
+            sidebarWidth={240}
+            className="max-w-3xl mx-auto overflow-hidden"
+        />
     );
 }

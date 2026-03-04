@@ -22,6 +22,7 @@ import { EntryBlock } from "../preview/EntryBlock";
 import { parseSkillLevel } from "@/lib/utils/skill-parser";
 import { ResumeHeader } from "../preview/ResumeHeader";
 import { ResumeSummary } from '../preview/ResumeSummary';
+import { SingleColumnLayout } from "@/components/layouts/SingleColumnLayout";
 
 interface ATSBaseTemplateProps {
     resume: Resume;
@@ -540,13 +541,28 @@ export function renderATSBaseBlocks(resume: Resume): React.ReactNode[] {
     return blocks;
 }
 
+/**
+ * ATSBaseTemplate — refactored default export now uses SingleColumnLayout.
+ * The renderATSBaseBlocks function above is preserved for PDF export via templateEngine.
+ * The live HTML preview uses the shared layout system for consistency and reusability.
+ */
 export default function ATSBaseTemplate({ resume }: ATSBaseTemplateProps) {
-    const blocks = renderATSBaseBlocks(resume);
-    const FONT = resume.design?.fontFamily || 'Georgia, "Times New Roman", serif';
+    const ACCENT = resume.design?.accentColor || DEFAULT_ACCENT;
+    const FONT = resume.design?.fontFamily || DEFAULT_FONT;
+    const headingCase = (resume.design?.headingCase || "upper") as "upper" | "normal";
+    const headingSize = (resume.design?.headingSize || "M") as "L" | "M" | "S";
 
     return (
-        <div className="max-w-3xl mx-auto bg-white p-10 text-black leading-normal" style={{ fontFamily: FONT }}>
-            {blocks}
-        </div>
+        <SingleColumnLayout
+            resume={resume}
+            theme={{
+                accentColor: ACCENT,
+                fontFamily: FONT,
+                headingCase,
+                headingSize,
+                bulletStyle: "dot",
+            }}
+            className="max-w-3xl mx-auto p-10 leading-normal"
+        />
     );
 }

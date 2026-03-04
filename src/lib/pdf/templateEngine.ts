@@ -52,7 +52,10 @@ export function registerTemplate(entry: TemplateEntry): void {
  * Returns the full template entry for the given ID.
  * Falls back to "classic" if the ID is not registered.
  */
-export function getTemplate(templateId: string): TemplateEntry {
+export function getTemplate(templateId?: string): TemplateEntry {
+    if (!templateId) {
+        templateId = "classic";
+    }
     // Normalise ID (handle underscores from old links/params)
     const normalizedId = templateId.replace(/_/g, "-");
 
@@ -104,21 +107,21 @@ export function getAvailableTemplateIds(): string[] {
 
 // ATS Base Models
 registerTemplate({
-    config: { id: "classic", label: "Classic ATS", description: "Standard single column ATS-friendly layout.", thumbnail: "", supportsPdf: true, supportsHtmlPreview: true },
+    config: { id: "classic", label: "Classic ATS", description: "Standard single column ATS-friendly layout.", thumbnail: "", supportsPdf: true, supportsHtmlPreview: true, layout: "single", category: "professional" },
     theme: { fontFamily: "Georgia, serif", fontSize: { heading: 18, subheading: 13, body: 10, small: 9 }, colors: { primary: "#000000", text: "#000000", muted: "#333333", border: "#000000", background: "#FFFFFF" }, spacing: { section: 16, item: 10 } },
     HtmlComponent: ClassicTemplate,
     renderBlocks: renderClassicBlocks,
 });
 
 registerTemplate({
-    config: { id: "modern", label: "Modern ATS", description: "Bold left borders and dynamic fonts.", thumbnail: "", supportsPdf: true, supportsHtmlPreview: true },
+    config: { id: "modern", label: "Modern ATS", description: "Bold left borders and dynamic fonts.", thumbnail: "", supportsPdf: true, supportsHtmlPreview: true, layout: "single", category: "modern" },
     theme: { fontFamily: "Inter, sans-serif", fontSize: { heading: 20, subheading: 14, body: 11, small: 9 }, colors: { primary: "#2563EB", text: "#1F2937", muted: "#6B7280", border: "#E5E7EB", background: "#FFFFFF" }, spacing: { section: 20, item: 12 } },
     HtmlComponent: ModernTemplate,
     renderBlocks: renderModernBlocks,
 });
 
 registerTemplate({
-    config: { id: "minimal", label: "Minimal ATS", description: "Pure spacing architecture and typography.", thumbnail: "", supportsPdf: true, supportsHtmlPreview: true },
+    config: { id: "minimal", label: "Minimal ATS", description: "Pure spacing architecture and typography.", thumbnail: "", supportsPdf: true, supportsHtmlPreview: true, layout: "single", category: "minimal" },
     theme: { fontFamily: "Inter, sans-serif", fontSize: { heading: 16, subheading: 12, body: 10, small: 8 }, colors: { primary: "#111827", text: "#374151", muted: "#9CA3AF", border: "transparent", background: "#FFFFFF" }, spacing: { section: 14, item: 8 } },
     HtmlComponent: MinimalTemplate,
     renderBlocks: renderMinimalBlocks,
@@ -133,6 +136,8 @@ registerTemplate({
         thumbnail: "/templates/classic-thumb.png",
         supportsPdf: true,
         supportsHtmlPreview: true,
+        layout: "single",
+        category: "academic",
     },
     theme: {
         fontFamily: "Georgia, serif",
@@ -159,6 +164,8 @@ registerTemplate({
         thumbnail: "/templates/modern-thumb.png",
         supportsPdf: true,
         supportsHtmlPreview: true,
+        layout: "single",
+        category: "modern",
     },
     theme: {
         fontFamily: "Inter, sans-serif",
@@ -185,6 +192,8 @@ registerTemplate({
         thumbnail: "/templates/minimal-thumb.png",
         supportsPdf: true,
         supportsHtmlPreview: true,
+        layout: "single",
+        category: "minimal",
     },
     theme: {
         fontFamily: "Inter, sans-serif",
@@ -213,6 +222,8 @@ registerTemplate({
         thumbnail: "/templates/business-modern-thumb.png",
         supportsPdf: true,
         supportsHtmlPreview: true,
+        layout: "single",
+        category: "executive",
     },
     theme: {
         fontFamily: "Inter, sans-serif",
@@ -239,6 +250,8 @@ registerTemplate({
         thumbnail: "/templates/business-two-column-thumb.png",
         supportsPdf: true,
         supportsHtmlPreview: true,
+        layout: "sidebar-left",
+        category: "professional",
     },
     theme: {
         fontFamily: "Inter, sans-serif",
@@ -345,6 +358,8 @@ registerTemplate({
         thumbnail: "/templates/prism-thumb.png",
         supportsPdf: true,
         supportsHtmlPreview: true,
+        layout: "sidebar-left",
+        category: "modern",
     },
     theme: {
         fontFamily: "Inter, sans-serif",
@@ -371,6 +386,8 @@ registerTemplate({
         thumbnail: "/templates/chronicle-thumb.png",
         supportsPdf: true,
         supportsHtmlPreview: true,
+        layout: "timeline",
+        category: "executive",
     },
     theme: {
         fontFamily: "Inter, sans-serif",

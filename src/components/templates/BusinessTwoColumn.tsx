@@ -161,8 +161,11 @@ export function renderBusinessTwoColumnBlocks(resume: Resume): React.ReactNode[]
     const sorted = [...resume.sections].sort((a, b) => a.order - b.order);
 
     // Split into Main vs Sidebar
-    const mainSections = sorted.filter((s) => s.type !== "contact" && ["summary", "experience", "education", "projects"].includes(s.type));
-    const sidebarSections = sorted.filter((s) => ["skills", "custom"].includes(s.type));
+    // Main: narrative/chronological sections that read top-to-bottom
+    // Sidebar: compact reference sections (skills, languages, certs, awards, etc.)
+    const SIDEBAR_TYPES = ["skills", "languages", "certificates", "awards", "interests", "courses", "references", "custom"];
+    const mainSections = sorted.filter((s) => s.type !== "contact" && !SIDEBAR_TYPES.includes(s.type));
+    const sidebarSections = sorted.filter((s) => SIDEBAR_TYPES.includes(s.type));
 
     const blocks: React.ReactNode[] = [];
 

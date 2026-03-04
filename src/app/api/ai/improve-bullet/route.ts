@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
 
 export const runtime = "nodejs";
 
@@ -53,10 +52,10 @@ export async function POST(req: NextRequest) {
             );
         }
 
-        const apiKey = process.env.GEMINI_API_KEY;
+        const apiKey = process.env.ANTHROPIC_API_KEY;
 
         if (!apiKey) {
-            console.error("Missing Gemini API Key");
+            console.error("Missing Anthropic API Key");
             return NextResponse.json(
                 { error: "Missing API Configuration" },
                 { status: 500 }
@@ -64,15 +63,27 @@ export async function POST(req: NextRequest) {
         }
 
         /* 
-        const genAI = new GoogleGenerativeAI(apiKey);
-
-        const model = genAI.getGenerativeModel({
-            model: "gemini-2.0-flash",
-            generationConfig: {
-                temperature: 0.7,
-                maxOutputTokens: 256,
+        const response = await fetch(
+            'https://api.anthropic.com/v1/messages',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-key': apiKey,
+                    'anthropic-version': '2023-06-01',
+                },
+                body: JSON.stringify({
+                    model: 'claude-haiku-4-5-20251001',
+                    max_tokens: 256,
+                    messages: [
+                        {
+                            role: 'user',
+                            content: prompt
+                        }
+                    ]
+                })
             }
-        });
+        );
         */
 
         const body: ImproveBulletRequest = await req.json();
@@ -83,9 +94,8 @@ export async function POST(req: NextRequest) {
         }
 
         // const prompt = buildPrompt(originalBullet, targetKeywords, jobTitle);
-        // const result = await model.generateContent(prompt);
-        // const response = await result.response;
-        // const responseText = response.text();
+        // const result = await response.json();
+        // const responseText = result.content?.[0]?.text || '';
         //
         // let improvedBullet = responseText.trim();
         // improvedBullet = improvedBullet.replace(/^["']|["']$/g, "").replace(/\*\*/g, "").replace(/^\* /, "");

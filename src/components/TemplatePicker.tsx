@@ -3,18 +3,47 @@ import { listTemplates, getTemplate } from "@/lib/pdf/templateEngine";
 import { ResumeV2 } from "@/types/resume-schema-v2";
 import { getPersonaForTemplate } from "@/components/templates/LiveMiniPreview";
 import { A4Page } from "@/components/preview/A4Page";
+import { getTemplateATSScore, calculateATSScore } from "@/lib/atsScorer";
 
 interface TemplatePickerProps {
     selectedId: string;
     onSelect: (id: string) => void;
+    /** Optionally pass the real resume to compute ATS score against actual content */
+    resume?: ResumeV2;
 }
 
-const ATS_SAFE = new Set([
-    "classic", "modern", "minimal", "executive-classic",
-    "tech-clean", "minimal-pro", "resumify-modern",
-    "universal-formal", "brijr-minimal", "business-minimal",
-    "adiian-simple", "academic", "minimalist",
-]);
+// ─────────────────────────────────────────────────────────
+// ATS Badge — shows numeric score with colour coding
+// 90-100 → green  |  70-89 → yellow  |  <70 → red
+// ─────────────────────────────────────────────────────────
+function ATSBadge({ templateId, resume }: { templateId: string; resume?: ResumeV2 }) {
+    const score = React.useMemo(() => {
+        if (resume) {
+            return calculateATSScore(templateId, resume).total;
+        }
+        return getTemplateATSScore(templateId);
+    }, [templateId, resume]);
+
+    const color =
+        score >= 90
+            ? "bg-emerald-500 text-white"
+            : score >= 70
+                ? "bg-amber-400 text-white"
+                : "bg-red-500 text-white";
+
+    const icon =
+        score >= 90 ? "✓" : score >= 70 ? "~" : "✗";
+
+    return (
+        <div
+            className={`absolute top-2 left-2 px-1.5 py-0.5 text-[8px] font-black rounded-full uppercase tracking-tight flex items-center gap-0.5 shadow-sm ${color}`}
+            title={`ATS Compatibility Score: ${score}/100`}
+        >
+            <span>{icon}</span>
+            <span>ATS {score}</span>
+        </div>
+    );
+}
 
 // ─────────────────────────────────────────────────────────
 // MiniPreview — renders live template scaled to 160px wide
@@ -46,7 +75,6 @@ function MiniPreview({ templateId }: { templateId: string }) {
                 transform: `scale(${scale})`,
                 pointerEvents: "none",
                 overflow: "hidden",
-                // Propagate designs for consistency with editor
                 fontFamily: resume.design?.fontFamily || "Inter, system-ui, sans-serif",
                 fontSize: resume.design?.fontSize ? `${resume.design.fontSize}pt` : "10pt",
                 lineHeight: "1.5",
@@ -63,7 +91,7 @@ function MiniPreview({ templateId }: { templateId: string }) {
 // ─────────────────────────────────────────────────────────
 // TemplatePicker — horizontal scrollable row of live cards
 // ─────────────────────────────────────────────────────────
-export function TemplatePicker({ selectedId, onSelect }: TemplatePickerProps) {
+export function TemplatePicker({ selectedId, onSelect, resume }: TemplatePickerProps) {
     const templates = listTemplates();
 
     return (
@@ -78,7 +106,6 @@ export function TemplatePicker({ selectedId, onSelect }: TemplatePickerProps) {
             >
                 {templates.map((template) => {
                     const isSelected = selectedId === template.id;
-                    const isAts = ATS_SAFE.has(template.id);
 
                     return (
                         <button
@@ -102,15 +129,8 @@ export function TemplatePicker({ selectedId, onSelect }: TemplatePickerProps) {
                             >
                                 <MiniPreview templateId={template.id} />
 
-                                {/* ATS badge top-left */}
-                                {isAts && (
-                                    <div className="absolute top-2 left-2 px-1.5 py-0.5 bg-green-500 text-white text-[8px] font-black rounded-full uppercase tracking-tight flex items-center gap-0.5 shadow-sm">
-                                        <svg className="w-2 h-2" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                        </svg>
-                                        ATS
-                                    </div>
-                                )}
+                                {/* Dynamic ATS Score Badge */}
+                                <ATSBadge templateId={template.id} resume={resume} />
 
                                 {/* Selected overlay */}
                                 {isSelected && (
@@ -138,5 +158,3 @@ export function TemplatePicker({ selectedId, onSelect }: TemplatePickerProps) {
         </div>
     );
 }
-
-

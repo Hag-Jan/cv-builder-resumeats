@@ -1,9 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
 import { AIImproveRequest, AIImproveResponse } from "@/types/ai-types";
-
-// Initialize Gemini API
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "");
 
 // Simple usage tracking (in-memory for MVP - reset on restart)
 const usageTracker = new Map<string, number>();
@@ -11,10 +7,10 @@ const MAX_FREE_CALLS = 10; // Increased for development/testing
 
 export async function POST(request: NextRequest) {
     try {
-        const apiKey = process.env.GEMINI_API_KEY;
+        const apiKey = process.env.ANTHROPIC_API_KEY;
         if (!apiKey) {
             return NextResponse.json(
-                { error: "AI API Key not configured. Please add GEMINI_API_KEY to your environment." },
+                { error: "AI API Key not configured. Please add ANTHROPIC_API_KEY to your environment." },
                 { status: 500 }
             );
         }
@@ -42,46 +38,35 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        // Use the latest flash model for speed and quality
-        const model = genAI.getGenerativeModel({
-            model: "gemini-2.0-flash",
-            generationConfig: {
-                temperature: 0.8,
-                maxOutputTokens: 500,
+        const response = await fetch(
+            'https://api.anthropic.com/v1/messages',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-api-key': process.env.ANTHROPIC_API_KEY!,
+                    'anthropic-version': '2023-06-01',
+                },
+                body: JSON.stringify({
+                    model: 'claude-haiku-4-5-20251001',
+                    max_tokens: 2000,
+                    messages: [
+                        {
+                            role: 'user',
+                            content: prompt
+                        }
+                    ]
+                })
             }
-        });
+        );
 
-        const prompt = `You are an elite resume strategist and STAR method expert.
-Your goal is to transform a mediocre resume bullet into 3 high-impact, ATS-optimized versions.
+        if (!response.ok) {
+            const err = await response.text();
+            throw new Error(`Anthropic API error: ${err}`);
+        }
 
-ORIGINAL BULLET:
-"${originalBullet}"
-
-${jobDescription ? `TARGET JOB DESCRIPTION (for context):\n${jobDescription.substring(0, 1000)}` : ""}
-
-${missingKeywords?.length ? `INTEGRATE THESE KEYWORDS (naturally):\n${missingKeywords.join(", ")}` : ""}
-
-STRATEGY:
-1. Version 1 (Metric-Focused): Emphasize quantifiable results ($, %, #).
-2. Version 2 (Action-Focused): Use strong, varied action verbs (e.g., Spearheaded, Orchestrated, Optimized).
-3. Version 3 (Skill-Focused): Highlight technical proficiency and domain expertise.
-
-REQUIREMENTS:
-- Strictly follow the STAR (Situation, Task, Action, Result) structure.
-- Each bullet must be concise (one sentence, ~15-25 words).
-- Use professional, high-energy language.
-- DO NOT use placeholders like "[XX%]" or "[Metric]". Invent plausible metrics based on the context if none are provided, but keep them realistic.
-- DO NOT include bullet points or quotes in the strings.
-
-OUTPUT FORMAT:
-Return ONLY a valid JSON array of exactly 3 strings.
-
-Example:
-["Spearheaded a cross-functional team to reduce deployment latency by 40% using Kubernetes and Docker.", "Optimized cloud infrastructure which resulted in a 15% reduction in monthly AWS expenditure.", "Architected a scalable microservices layer that improved system uptime to 99.9% for 50k+ active users."]`;
-
-        const result = await model.generateContent(prompt);
-        const response = result.response;
-        const responseText = response.text();
+        const resultData = await response.json();
+        const responseText = resultData.content?.[0]?.text || '';
 
         // Clean up response text to ensure it's valid JSON
         const cleanedText = responseText.replace(/```json\n?|```/g, "").trim();
